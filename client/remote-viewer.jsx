@@ -121,7 +121,7 @@ export function RemoteDshPage({ rpcCall, t }) {
           h('p', { style: ui.subtitle }, t('remoteSubtitle')),
           h('label', { style: ui.label, htmlFor: 'dshp-remote-url' }, t('remoteUrlLabel')),
           h('input', {
-            id: 'dshp-remote-url', type: 'url', inputMode: 'url', spellCheck: false, autoCapitalize: 'none', autoCorrect: 'off',
+            id: 'dshp-remote-url', type: 'text', inputMode: 'url', spellCheck: false, autoCapitalize: 'none', autoCorrect: 'off',
             style: ui.input, placeholder: t('remoteUrlPlaceholder'), value: url,
             onChange: (e) => { setUrl(e.target.value); setError(''); },
           }),

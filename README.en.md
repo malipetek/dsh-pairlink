@@ -129,6 +129,19 @@ The default "quick tunnel" gets a new random URL on every restart. For a **fixed
 
 Note: in named-tunnel mode the public PIN is **not auto-rotated** (the address is fixed, so the PIN stays the same across restarts) — manage it proactively with a custom PIN. The Tunnel Token is stored locally only (`$DSH_HOME/dsh-pocket/settings.json`, readable by your user only) and is never echoed back in the UI.
 
+### 🔄 Reverse mode (fork): view another desktop's DSH inside this DSH
+
+This fork adds the **other direction** to DSH Pocket: instead of only serving this computer's DSH to a phone, it can embed **another computer's** DSH Pocket page inside this DSH's sidebar as a webview.
+
+1. On the remote computer, install and enable DSH Pocket as usual (LAN or public tunnel) and note its URL and access PIN.
+2. In this fork's DSH, open **Remote DSH** in the sidebar. Enter the remote URL (for example `https://other-pc.example.com`), keep the default local viewer port `3082` unless it is taken, and click **Connect**.
+3. The remote login page appears inside the viewer. Enter the remote PIN there — the PIN is never stored by this fork.
+4. The remote desktop's full DSH UI now streams in the webview. **Reload page** and **Open in new window** are in the toolbar; **Edit address** switches to another remote desktop or disables the viewer (clear the address).
+
+How it works: the host plugin starts a loopback-only reverse proxy (`http://127.0.0.1:3082`) to the fixed remote URL stored in `$DSH_HOME/dsh-pocket/settings.json` as `remoteUrl` (optional `remotePort`). The proxy serves the remote page from a same-site loopback origin so dsh-pocket's `SameSite=Lax` login cookie works inside the webview; it prefixes remote cookies on the way in and forwards only those prefixed cookies back, so this Mac's own DSH cookies never reach the remote side. `Origin`/`Referer`/`Location` are rewritten and WebSocket upgrades are tunnelled for live streaming. No remote PIN is saved; remote access control stays with the remote dsh-pocket instance.
+
+Settings: `remoteUrl` (string, empty disables) and `remotePort` (1024–65535, default `3082`). RPC endpoints: `remote.status`, `remote.setConfig`.
+
 ## ⚠️ Security (read first)
 
 - **DSH can execute code on your computer.** **LAN** QR/URL plus its own **8-character PIN** is the key (PIN **on by default**, switchable off — then LAN scans connect directly, same-network devices only) — **never share the LAN QR, URL or PIN**.

@@ -2609,7 +2609,7 @@ function RemoteDshPage({ rpcCall, t }) {
           (0, import_react2.createElement)("label", { style: ui.label, htmlFor: "dshp-remote-url" }, t("remoteUrlLabel")),
           (0, import_react2.createElement)("input", {
             id: "dshp-remote-url",
-            type: "url",
+            type: "text",
             inputMode: "url",
             spellCheck: false,
             autoCapitalize: "none",
