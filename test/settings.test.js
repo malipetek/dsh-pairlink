@@ -136,14 +136,16 @@ test('setCustomPin / rotateAccessToken（issue #33）：8–64 位字母数字�
 
 // ---------- 命名隧道配置（issue #66：固定公网域名） ----------
 
-test('隧道模式（issue #66）：默认 quick，可切 named/quick，非法值拒绝', () => withHome(async () => {
+test('隧道模式（issue #66 / 按需中继）：默认 quick，可切 named/relay/quick，非法值拒绝', () => withHome(async () => {
   const { tunnelMode, setTunnelMode } = await import('../lib/settings.mjs');
   assert.equal(tunnelMode(), 'quick', '默认快速隧道');
   assert.equal(setTunnelMode('named'), 'named', '切换命名隧道');
   assert.equal(tunnelMode(), 'named', '命名模式持久化');
+  assert.equal(setTunnelMode('relay'), 'relay', '切换按需中继');
+  assert.equal(tunnelMode(), 'relay', '按需中继模式持久化');
   assert.equal(setTunnelMode('quick'), 'quick', '切回快速隧道');
   assert.equal(tunnelMode(), 'quick', '快速模式持久化');
-  assert.throws(() => setTunnelMode('other'), /quick 或 named/, '非法模式拒绝');
+  assert.throws(() => setTunnelMode('other'), /quick、named 或 relay/, '非法模式拒绝');
 }));
 
 test('Tunnel Token（issue #66）：设置/清除持久化；过短/非法字符拒绝', () => withHome(async () => {

@@ -239,6 +239,9 @@ function PocketSettingsTab({ rpcCall, t }) {
   // 公网模式（issue #66）：随机域名（默认零配置）/ 固定域名（Cloudflare 命名隧道 + Tunnel Token）
   // tunnelCfg：编辑态 { hostname, token, err } | null；token 输入留空 = 保持已存的 Token 不变
   const [tunnelCfg, setTunnelCfg] = useState(null);
+  // 按需子域名中继（DSH Pairlink）：relayCfg 为表单态 { accessKey, err } | null。
+  // accessKey 只写不读；留空提交时沿用已保存密钥。
+  const [relayCfg, setRelayCfg] = useState(null);
   const switchToQuick = async () => {
     try { setStatus(await call(POCKET_ENDPOINTS.tunnelSetConfig, { mode: 'quick' })); } catch (err) { setError(err.message); }
   };
@@ -252,6 +255,18 @@ function PocketSettingsTab({ rpcCall, t }) {
       setTunnelCfg(null);
     } catch (err) {
       setTunnelCfg((c) => ({ ...c, err: err.message }));
+    }
+  };
+  const saveRelay = async (extra = {}) => {
+    try {
+      setStatus(await call(POCKET_ENDPOINTS.relaySetup, {
+        accessKey: relayCfg?.accessKey?.trim() || undefined,
+        ...extra,
+      }));
+      setRelayCfg(null);
+      setTunnelCfg(null);
+    } catch (err) {
+      setRelayCfg((c) => ({ ...(c ?? { accessKey: '' }), err: err.message }));
     }
   };
 
@@ -375,11 +390,13 @@ function PocketSettingsTab({ rpcCall, t }) {
   const tunnelRestarting = tunnelPhase === 'restarting';
   const tunnelStateDetail = tunnelState?.detail ?? '';
   const tunnelStateStarted = tunnelState?.startedAt ?? null;
-  // 公网模式视图（issue #66）：{ mode, hostname, tokenSet }
-  const tunnelModeView = status?.tunnelConfig ?? { mode: 'quick', hostname: '', tokenSet: false };
+  // 公网模式视图：{ mode, hostname, tokenSet, relayKeySet, relaySlug }
+  const tunnelModeView = status?.tunnelConfig ?? { mode: 'quick', hostname: '', tokenSet: false, relayKeySet: false, relaySlug: '' };
   const namedMode = tunnelModeView.mode === 'named';
+  const relayMode = tunnelModeView.mode === 'relay';
   // 模式按钮选中态高亮：固定域名模式本身，或正在编辑固定域名配置，都视为「选中」
   const namedActive = namedMode || tunnelCfg !== null;
+  const relayActive = relayMode || relayCfg !== null;
   // 后端错误消息统一为「中文 | English」混排；按当前界面语言只显示对应一半
   const errText = (msg) => {
     const s = String(msg ?? '');
@@ -562,8 +579,20 @@ function PocketSettingsTab({ rpcCall, t }) {
           // 地址模式行（随机/固定；固定域名选中或编辑时高亮）
           row(t('modeLabel'),
             h('span', { style: { display: 'inline-flex', gap: 6 } },
-              h('button', { style: modeBtnStyle(!namedActive), onClick: namedMode ? switchToQuick : (tunnelCfg ? () => setTunnelCfg(null) : undefined) }, t('modeQuick')),
-              h('button', { style: modeBtnStyle(namedActive), onClick: () => setTunnelCfg(tunnelCfg ? null : { hostname: tunnelModeView.hostname ?? '', token: '', err: null }) }, t('modeNamed')),
+              h('button', {
+                style: modeBtnStyle(!namedActive && !relayActive),
+                onClick: namedMode || relayMode
+                  ? switchToQuick
+                  : (tunnelCfg || relayCfg ? () => { setTunnelCfg(null); setRelayCfg(null); } : undefined),
+              }, t('modeQuick')),
+              h('button', {
+                style: modeBtnStyle(namedActive),
+                onClick: () => { setRelayCfg(null); setTunnelCfg(tunnelCfg ? null : { hostname: tunnelModeView.hostname ?? '', token: '', err: null }); },
+              }, t('modeNamed')),
+              h('button', {
+                style: modeBtnStyle(relayActive),
+                onClick: () => { setTunnelCfg(null); setRelayCfg(relayCfg ? null : { accessKey: '', err: null }); },
+              }, t('modeRelay')),
             ),
             h('div', { style: { marginTop: 6 } },
               // 刚保存固定域名但当前连接仍是随机域名：需关闭后重新开启才生效
@@ -605,6 +634,37 @@ function PocketSettingsTab({ rpcCall, t }) {
                 h('div', { style: { ...styles.muted, marginTop: 6 } }, t('namedHow')),
                 h('div', { style: { marginTop: 2, fontSize: 11, color: 'var(--dsw-alias-state-warn-primary,#b45309)', lineHeight: 1.5 } }, t('namedSecurity')),
                 tunnelCfg.err ? h('div', { style: { color: 'var(--dsw-alias-state-error-primary,#dc2626)', marginTop: 4 } }, errText(tunnelCfg.err)) : null,
+              ) : null,
+              // 按需子域名中继：已配置摘要（非编辑态）
+              relayMode && !relayCfg ? h('div', { style: { ...styles.muted, marginTop: 4 } },
+                fmt(t, 'relaySummary', { host: tunnelModeView.hostname || '—' }),
+                tunnelModeView.relayKeySet ? h('span', { style: { marginLeft: 8, color: 'var(--dsw-alias-state-success-primary,#15803d)' } }, t('relayKeySet')) : null,
+                h('button', { style: { ...styles.btn, height: 26, padding: '0 10px', fontSize: 12, marginLeft: 8 }, onClick: () => setRelayCfg({ accessKey: '', err: null }) }, t('relayEdit')),
+                h('button', { style: { ...styles.btn, height: 26, padding: '0 10px', fontSize: 12, marginLeft: 6 }, onClick: () => saveRelay({ newSlug: true }) }, t('relayNewAddress')),
+                h('div', { style: { ...styles.muted, marginTop: 4 } }, t('relayHint')),
+                !tunnelModeView.relayKeySet ? h('div', { style: { marginTop: 2, color: 'var(--dsw-alias-state-error-primary,#dc2626)' } }, t('relayNeedKey')) : null,
+              ) : null,
+              // 按需中继表单：访问密钥（只写不读；已有密钥可留空保持）
+              relayCfg ? h('div', { style: { marginTop: 6, fontSize: 12, color: 'var(--dsw-alias-label-secondary,#6b7280)', lineHeight: 1.6 } },
+                h('div', null,
+                  t('relayKeyLabel'),
+                  h('input', {
+                    style: { margin: '4px 0 0 6px', padding: '4px 8px', fontSize: 13, border: '1px solid var(--dsw-alias-border-l2,#d1d5db)', borderRadius: 6, outline: 'none', width: 240, fontFamily: 'ui-monospace,Menlo,monospace' },
+                    type: 'password',
+                    placeholder: tunnelModeView.relayKeySet ? t('relayKeyKeep') : t('relayKeyPlaceholder'),
+                    value: relayCfg.accessKey ?? '',
+                    autoFocus: true,
+                    onChange: (e) => setRelayCfg((c) => ({ ...c, accessKey: e.target.value, err: null })),
+                    onKeyDown: (e) => { if (e.key === 'Enter') saveRelay(); if (e.key === 'Escape') setRelayCfg(null); },
+                  }),
+                ),
+                h('div', { style: { marginTop: 6, display: 'flex', gap: 8, flexWrap: 'wrap' } },
+                  h('button', { style: { ...styles.btn, height: 26, padding: '0 10px', fontSize: 12 }, onClick: () => saveRelay() }, t('relayCreate')),
+                  h('button', { style: { ...styles.btn, height: 26, padding: '0 10px', fontSize: 12 }, onClick: () => setRelayCfg(null) }, t('cancel')),
+                ),
+                h('div', { style: { ...styles.muted, marginTop: 6 } }, t('relayHint')),
+                h('div', { style: { marginTop: 2, fontSize: 11, color: 'var(--dsw-alias-state-warn-primary,#b45309)', lineHeight: 1.5 } }, t('relaySecurity')),
+                relayCfg.err ? h('div', { style: { color: 'var(--dsw-alias-state-error-primary,#dc2626)', marginTop: 4 } }, errText(relayCfg.err)) : null,
               ) : null,
             ),
           ),

@@ -69,7 +69,8 @@ var POCKET_ENDPOINTS = Object.freeze({
   pinSetCustom: "pin.setCustom",
   pocketReset: "pocket.reset",
   remoteStatus: "remote.status",
-  remoteSetConfig: "remote.setConfig"
+  remoteSetConfig: "remote.setConfig",
+  relaySetup: "relay.setup"
 });
 function compareVersions(a, b) {
   const pa = String(a).replace(/^[vV]/, "").split(".");
@@ -2203,6 +2204,18 @@ var zh2 = {
   "remoteError": "\u53CD\u5411\u4EE3\u7406\u542F\u52A8\u5931\u8D25",
   "remoteHint": "\u5BF9\u65B9\u7684\u8BBF\u95EE PIN \u53EA\u5728\u5BF9\u65B9\u767B\u5F55\u9875\u8F93\u5165\uFF0C\u4E0D\u4F1A\u4FDD\u5B58\u5230\u8FD9\u91CC\u3002\u6B64\u4EE3\u7406\u4EC5\u76D1\u542C\u672C\u673A 127.0.0.1\uFF0C\u53EA\u8F6C\u53D1\u5230\u4E0A\u9762\u56FA\u5B9A\u7684\u5730\u5740\u3002",
   "remoteCancel": "\u53D6\u6D88",
+  "modeRelay": "\u6309\u9700\u4E2D\u7EE7",
+  "relaySummary": "\u6309\u9700\u4E2D\u7EE7\u5730\u5740\uFF1A{host}",
+  "relayKeySet": "\u8BBF\u95EE\u5BC6\u94A5\u5DF2\u4FDD\u5B58",
+  "relayEdit": "\u4FEE\u6539\u5BC6\u94A5",
+  "relayNewAddress": "\u6362\u65B0\u5B50\u57DF\u540D",
+  "relayCreate": "\u521B\u5EFA\u5E76\u8FDE\u63A5",
+  "relayKeyLabel": "\u4E2D\u7EE7\u8BBF\u95EE\u5BC6\u94A5",
+  "relayKeyPlaceholder": "\u7C98\u8D34 relay Worker \u7684\u8BBF\u95EE\u5BC6\u94A5",
+  "relayKeyKeep": "\u7559\u7A7A\u5219\u4FDD\u6301\u5DF2\u4FDD\u5B58\u5BC6\u94A5",
+  "relayNeedKey": "\u8BF7\u5148\u586B\u5199\u4E2D\u7EE7\u8BBF\u95EE\u5BC6\u94A5\uFF08relay Worker \u7684 RELAY_ACCESS_KEY\uFF09",
+  "relayHint": "\u6309\u9700\u751F\u6210 dsh-xxxx-relay.malipetek.dev \u5B50\u57DF\u540D\u5E76\u7ACB\u5373\u8FDE\u63A5\uFF0C\u65E0\u9700\u624B\u52A8\u914D\u7F6E DNS \u6216 Tunnel Token\u3002\u505C\u6B62\u516C\u7F51\u8BBF\u95EE\u540E\u5730\u5740\u4FDD\u7559\uFF0C\u4E0B\u6B21\u53EF\u7EE7\u7EED\u4F7F\u7528\u3002",
+  "relaySecurity": "\u8BBF\u95EE\u5BC6\u94A5\u53EA\u5199\u4E0D\u8BFB\uFF0C\u4E0D\u4F1A\u56DE\u663E\uFF1B\u516C\u7F51\u5165\u53E3\u4ECD\u7531 DSH Pocket \u7684\u8BBF\u95EE PIN \u4FDD\u62A4\u3002",
   "feedback": "\u6709\u95EE\u9898\uFF1F\u6B22\u8FCE\u5230 GitHub Issues \u53CD\u9988 \u{1F64F}"
 };
 var en2 = {
@@ -2321,6 +2334,18 @@ var en2 = {
   "remoteError": "Reverse proxy failed to start",
   "remoteHint": "The remote access PIN is entered only on the remote login page and is never stored here. This proxy listens on 127.0.0.1 only and forwards solely to the fixed address above.",
   "remoteCancel": "Cancel",
+  "modeRelay": "On-demand relay",
+  "relaySummary": "On-demand relay address: {host}",
+  "relayKeySet": "Access key saved",
+  "relayEdit": "Change key",
+  "relayNewAddress": "New subdomain",
+  "relayCreate": "Create & connect",
+  "relayKeyLabel": "Relay access key",
+  "relayKeyPlaceholder": "Paste the relay Worker access key",
+  "relayKeyKeep": "Leave blank to keep the saved key",
+  "relayNeedKey": "Enter the relay access key first (RELAY_ACCESS_KEY on the relay Worker)",
+  "relayHint": "Creates a dsh-xxxx-relay.malipetek.dev subdomain on demand and connects right away \u2014 no manual DNS or Tunnel Token setup. The address stays reserved after you stop public access.",
+  "relaySecurity": "The access key is write-only and never shown again; the public endpoint stays protected by the DSH Pocket access PIN.",
   "feedback": "\u{1F64F} Questions? Open an issue on GitHub"
 };
 var ja2 = {
@@ -2439,6 +2464,18 @@ var ja2 = {
   "remoteError": "\u30EA\u30D0\u30FC\u30B9\u30D7\u30ED\u30AD\u30B7\u306E\u8D77\u52D5\u306B\u5931\u6557\u3057\u307E\u3057\u305F",
   "remoteHint": "\u76F8\u624B\u306E\u30A2\u30AF\u30BB\u30B9 PIN \u306F\u76F8\u624B\u306E\u30ED\u30B0\u30A4\u30F3\u30DA\u30FC\u30B8\u3067\u306E\u307F\u5165\u529B\u3055\u308C\u3001\u3053\u3053\u306B\u306F\u4FDD\u5B58\u3055\u308C\u307E\u305B\u3093\u3002\u3053\u306E\u30D7\u30ED\u30AD\u30B7\u306F 127.0.0.1 \u306E\u307F\u3067\u5F85\u3061\u53D7\u3051\u3001\u4E0A\u8A18\u306E\u56FA\u5B9A\u30A2\u30C9\u30EC\u30B9\u306B\u306E\u307F\u8EE2\u9001\u3057\u307E\u3059\u3002",
   "remoteCancel": "\u30AD\u30E3\u30F3\u30BB\u30EB",
+  "modeRelay": "\u30AA\u30F3\u30C7\u30DE\u30F3\u30C9\u4E2D\u7D99",
+  "relaySummary": "\u30AA\u30F3\u30C7\u30DE\u30F3\u30C9\u4E2D\u7D99\u30A2\u30C9\u30EC\u30B9\uFF1A{host}",
+  "relayKeySet": "\u30A2\u30AF\u30BB\u30B9\u30AD\u30FC\u3092\u4FDD\u5B58\u6E08\u307F",
+  "relayEdit": "\u30AD\u30FC\u3092\u5909\u66F4",
+  "relayNewAddress": "\u65B0\u3057\u3044\u30B5\u30D6\u30C9\u30E1\u30A4\u30F3",
+  "relayCreate": "\u4F5C\u6210\u3057\u3066\u63A5\u7D9A",
+  "relayKeyLabel": "\u4E2D\u7D99\u30A2\u30AF\u30BB\u30B9\u30AD\u30FC",
+  "relayKeyPlaceholder": "\u4E2D\u7D99 Worker \u306E\u30A2\u30AF\u30BB\u30B9\u30AD\u30FC\u3092\u8CBC\u308A\u4ED8\u3051",
+  "relayKeyKeep": "\u7A7A\u6B04\u306A\u3089\u4FDD\u5B58\u6E08\u307F\u30AD\u30FC\u3092\u4F7F\u7528",
+  "relayNeedKey": "\u5148\u306B\u4E2D\u7D99\u30A2\u30AF\u30BB\u30B9\u30AD\u30FC\uFF08relay Worker \u306E RELAY_ACCESS_KEY\uFF09\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044",
+  "relayHint": "dsh-xxxx-relay.malipetek.dev \u30B5\u30D6\u30C9\u30E1\u30A4\u30F3\u3092\u30AA\u30F3\u30C7\u30DE\u30F3\u30C9\u3067\u4F5C\u6210\u3057\u3066\u3059\u3050\u63A5\u7D9A\u3057\u307E\u3059\u3002\u624B\u52D5\u306E DNS \u8A2D\u5B9A\u3084 Tunnel Token \u306F\u4E0D\u8981\u3067\u3059\u3002\u516C\u8846\u30A2\u30AF\u30BB\u30B9\u3092\u505C\u6B62\u3057\u3066\u3082\u30A2\u30C9\u30EC\u30B9\u306F\u4FDD\u6301\u3055\u308C\u307E\u3059\u3002",
+  "relaySecurity": "\u30A2\u30AF\u30BB\u30B9\u30AD\u30FC\u306F\u66F8\u304D\u8FBC\u307F\u5C02\u7528\u3067\u518D\u8868\u793A\u3055\u308C\u307E\u305B\u3093\u3002\u516C\u958B\u30A8\u30F3\u30C9\u30DD\u30A4\u30F3\u30C8\u306F DSH Pocket \u306E\u30A2\u30AF\u30BB\u30B9 PIN \u3067\u4FDD\u8B77\u3055\u308C\u305F\u307E\u307E\u3067\u3059\u3002",
   "feedback": "\u304A\u56F0\u308A\u3067\u3059\u304B\uFF1FGitHub Issues \u3078\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u304A\u9858\u3044\u3057\u307E\u3059 \u{1F64F}"
 };
 
@@ -2913,6 +2950,7 @@ function PocketSettingsTab({ rpcCall, t }) {
     }
   };
   const [tunnelCfg, setTunnelCfg] = (0, import_react3.useState)(null);
+  const [relayCfg, setRelayCfg] = (0, import_react3.useState)(null);
   const switchToQuick = async () => {
     try {
       setStatus(await call(POCKET_ENDPOINTS.tunnelSetConfig, { mode: "quick" }));
@@ -2931,6 +2969,18 @@ function PocketSettingsTab({ rpcCall, t }) {
       setTunnelCfg(null);
     } catch (err) {
       setTunnelCfg((c) => ({ ...c, err: err.message }));
+    }
+  };
+  const saveRelay = async (extra = {}) => {
+    try {
+      setStatus(await call(POCKET_ENDPOINTS.relaySetup, {
+        accessKey: relayCfg?.accessKey?.trim() || void 0,
+        ...extra
+      }));
+      setRelayCfg(null);
+      setTunnelCfg(null);
+    } catch (err) {
+      setRelayCfg((c) => ({ ...c ?? { accessKey: "" }, err: err.message }));
     }
   };
   const [resetOpen, setResetOpen] = (0, import_react3.useState)(false);
@@ -3042,9 +3092,11 @@ function PocketSettingsTab({ rpcCall, t }) {
   const tunnelRestarting = tunnelPhase === "restarting";
   const tunnelStateDetail = tunnelState?.detail ?? "";
   const tunnelStateStarted = tunnelState?.startedAt ?? null;
-  const tunnelModeView = status?.tunnelConfig ?? { mode: "quick", hostname: "", tokenSet: false };
+  const tunnelModeView = status?.tunnelConfig ?? { mode: "quick", hostname: "", tokenSet: false, relayKeySet: false, relaySlug: "" };
   const namedMode = tunnelModeView.mode === "named";
+  const relayMode = tunnelModeView.mode === "relay";
   const namedActive = namedMode || tunnelCfg !== null;
+  const relayActive = relayMode || relayCfg !== null;
   const errText = (msg) => {
     const s = String(msg ?? "");
     const i = s.indexOf(" | ");
@@ -3251,8 +3303,27 @@ function PocketSettingsTab({ rpcCall, t }) {
           (0, import_react3.createElement)(
             "span",
             { style: { display: "inline-flex", gap: 6 } },
-            (0, import_react3.createElement)("button", { style: modeBtnStyle(!namedActive), onClick: namedMode ? switchToQuick : tunnelCfg ? () => setTunnelCfg(null) : void 0 }, t("modeQuick")),
-            (0, import_react3.createElement)("button", { style: modeBtnStyle(namedActive), onClick: () => setTunnelCfg(tunnelCfg ? null : { hostname: tunnelModeView.hostname ?? "", token: "", err: null }) }, t("modeNamed"))
+            (0, import_react3.createElement)("button", {
+              style: modeBtnStyle(!namedActive && !relayActive),
+              onClick: namedMode || relayMode ? switchToQuick : tunnelCfg || relayCfg ? () => {
+                setTunnelCfg(null);
+                setRelayCfg(null);
+              } : void 0
+            }, t("modeQuick")),
+            (0, import_react3.createElement)("button", {
+              style: modeBtnStyle(namedActive),
+              onClick: () => {
+                setRelayCfg(null);
+                setTunnelCfg(tunnelCfg ? null : { hostname: tunnelModeView.hostname ?? "", token: "", err: null });
+              }
+            }, t("modeNamed")),
+            (0, import_react3.createElement)("button", {
+              style: modeBtnStyle(relayActive),
+              onClick: () => {
+                setTunnelCfg(null);
+                setRelayCfg(relayCfg ? null : { accessKey: "", err: null });
+              }
+            }, t("modeRelay"))
           ),
           (0, import_react3.createElement)(
             "div",
@@ -3312,6 +3383,48 @@ function PocketSettingsTab({ rpcCall, t }) {
               (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("namedHow")),
               (0, import_react3.createElement)("div", { style: { marginTop: 2, fontSize: 11, color: "var(--dsw-alias-state-warn-primary,#b45309)", lineHeight: 1.5 } }, t("namedSecurity")),
               tunnelCfg.err ? (0, import_react3.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", marginTop: 4 } }, errText(tunnelCfg.err)) : null
+            ) : null,
+            // 按需子域名中继：已配置摘要（非编辑态）
+            relayMode && !relayCfg ? (0, import_react3.createElement)(
+              "div",
+              { style: { ...styles.muted, marginTop: 4 } },
+              fmt(t, "relaySummary", { host: tunnelModeView.hostname || "\u2014" }),
+              tunnelModeView.relayKeySet ? (0, import_react3.createElement)("span", { style: { marginLeft: 8, color: "var(--dsw-alias-state-success-primary,#15803d)" } }, t("relayKeySet")) : null,
+              (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 8 }, onClick: () => setRelayCfg({ accessKey: "", err: null }) }, t("relayEdit")),
+              (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 6 }, onClick: () => saveRelay({ newSlug: true }) }, t("relayNewAddress")),
+              (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 4 } }, t("relayHint")),
+              !tunnelModeView.relayKeySet ? (0, import_react3.createElement)("div", { style: { marginTop: 2, color: "var(--dsw-alias-state-error-primary,#dc2626)" } }, t("relayNeedKey")) : null
+            ) : null,
+            // 按需中继表单：访问密钥（只写不读；已有密钥可留空保持）
+            relayCfg ? (0, import_react3.createElement)(
+              "div",
+              { style: { marginTop: 6, fontSize: 12, color: "var(--dsw-alias-label-secondary,#6b7280)", lineHeight: 1.6 } },
+              (0, import_react3.createElement)(
+                "div",
+                null,
+                t("relayKeyLabel"),
+                (0, import_react3.createElement)("input", {
+                  style: { margin: "4px 0 0 6px", padding: "4px 8px", fontSize: 13, border: "1px solid var(--dsw-alias-border-l2,#d1d5db)", borderRadius: 6, outline: "none", width: 240, fontFamily: "ui-monospace,Menlo,monospace" },
+                  type: "password",
+                  placeholder: tunnelModeView.relayKeySet ? t("relayKeyKeep") : t("relayKeyPlaceholder"),
+                  value: relayCfg.accessKey ?? "",
+                  autoFocus: true,
+                  onChange: (e) => setRelayCfg((c) => ({ ...c, accessKey: e.target.value, err: null })),
+                  onKeyDown: (e) => {
+                    if (e.key === "Enter") saveRelay();
+                    if (e.key === "Escape") setRelayCfg(null);
+                  }
+                })
+              ),
+              (0, import_react3.createElement)(
+                "div",
+                { style: { marginTop: 6, display: "flex", gap: 8, flexWrap: "wrap" } },
+                (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: () => saveRelay() }, t("relayCreate")),
+                (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: () => setRelayCfg(null) }, t("cancel"))
+              ),
+              (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("relayHint")),
+              (0, import_react3.createElement)("div", { style: { marginTop: 2, fontSize: 11, color: "var(--dsw-alias-state-warn-primary,#b45309)", lineHeight: 1.5 } }, t("relaySecurity")),
+              relayCfg.err ? (0, import_react3.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", marginTop: 4 } }, errText(relayCfg.err)) : null
             ) : null
           )
         ),

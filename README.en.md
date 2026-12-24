@@ -144,6 +144,18 @@ How it works: the host plugin starts a loopback-only reverse proxy (`http://127.
 
 Settings: `remoteUrl` (string, empty disables) and `remotePort` (1024–65535, default `3082`). RPC endpoints: `remote.status`, `remote.setConfig`.
 
+### 🛰️ On-demand relay subdomains (`*.malipetek.dev`)
+
+The fork also adds a third public-access mode in **Settings → Phone access** next to **Quick** and **Named tunnel**: **On-demand relay**.
+
+- Paste the relay access key (`RELAY_ACCESS_KEY` configured as a secret on the relay Worker) and click **Create & connect**.
+- The plugin generates a random `dsh-xxxxxxxxxx` label, saves it, and connects outbound over WSS to `wss://relay.malipetek.dev/__relay/connect`. The public address is immediately available at `https://dsh-xxxxxxxxxx-relay.malipetek.dev` (the same PIN login as the phone view, WebSocket streaming included).
+- No Cloudflare API token, DNS record, cloudflared tunnel or Tunnel Token is needed on the desktop. The Worker keeps one Durable Object per relay slug and multiplexes HTTP requests, bodies and WebSocket frames over the single outbound connection.
+- **Stop public access** disconnects but keeps the reserved address/key; enabling again restores it. **New subdomain** rotates to a fresh random relay address on demand. **Change key** updates the saved access key (write-only, never returned by status).
+- Relay access is gated by the Worker's `RELAY_ACCESS_KEY` secret; without it random visitors cannot open relays on the domain. Command frames/HTTP bodies stay end-to-end between the Worker and the desktop over the WebSocket; the Worker terminates TLS and forwards requests to the local DSH Pocket proxy with the original Host preserved so DSH Pocket's public-PIN protection still applies.
+
+Deploy the control Worker from `relay-service/` (Cloudflare account, `wrangler deploy --config relay-service/wrangler.jsonc --secrets-file …`); it needs Durable Object binding `RELAYS` (class `RelayRoom`), a DNS/Worker route for `relay.malipetek.dev/*` and `*-relay.malipetek.dev/*` on the `malipetek.dev` zone. Hostnames are deliberately one label below the zone (`<slug>-relay.malipetek.dev`) so Cloudflare Universal SSL covers them without paid multi-level certificates. In this repo's deployment, the existing `malipetek.dev` Worker routes keep precedence (`relay.malipetek.dev/*` and `*-relay.malipetek.dev/*` are exact longest-pattern matches); other `*.malipetek.dev` subdomains continue to hit their existing records/routes.
+
 ## ⚠️ Security (read first)
 
 - **DSH can execute code on your computer.** **LAN** QR/URL plus its own **8-character PIN** is the key (PIN **on by default**, switchable off — then LAN scans connect directly, same-network devices only) — **never share the LAN QR, URL or PIN**.

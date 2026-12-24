@@ -2,3 +2,7 @@ node_modules/
 *.log
 .DS_Store
 .workbuddy/
+relay-service/.dev.vars
+relay-service/wrangler.dev.jsonc
+relay-service/.deploy.vars
+relay-service/.wrangler/

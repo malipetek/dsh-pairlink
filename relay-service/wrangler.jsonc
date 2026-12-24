@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "dsh-pairlink-relays",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-01",
+  "account_id": "a60af2542282e283101650bebed42dcf",
+  "vars": {
+    "RELAY_CONTROL_HOST": "relay.malipetek.dev",
+    "RELAY_DATA_DOMAIN": "malipetek.dev"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "RELAYS", "class_name": "RelayRoom" }]
+  },
+  "migrations": [
+    { "tag": "dsh-pairlink-relay-room-v1", "new_sqlite_classes": ["RelayRoom"] }
+  ],
+  "routes": [
+    { "pattern": "relay.malipetek.dev/*", "zone_name": "malipetek.dev" },
+    { "pattern": "*-relay.malipetek.dev/*", "zone_name": "malipetek.dev" }
+  ],
+  "observability": { "enabled": true }
+}

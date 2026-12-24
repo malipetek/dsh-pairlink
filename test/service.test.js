@@ -198,6 +198,51 @@ test('service：startProxy → 局域网状态（含二维码）；startTunnel �
   await service.dispose();
 });
 
+test('service：on-demand relay mode connects through startRelayTunnel and reports fixed hostname', async () => {
+  const calls = [];
+  let killed = 0;
+  const ready = [];
+  const internals = {
+    ...stubInternals(),
+    startRelayTunnel: async ({ slug, key, port, signal, onPhase }) => {
+      calls.push({ slug, key, port, hasSignal: Boolean(signal) });
+      onPhase('ready');
+      return { url: null, kill: () => { killed += 1; }, onExit: () => () => {} };
+    },
+  };
+  const service = createPocketService({
+    dshPort: 3080,
+    port: 3081,
+    internals,
+    getTunnelConfig: () => ({
+      mode: 'relay',
+      hostname: 'dsh-abc12345-relay.malipetek.dev',
+      slug: 'dsh-abc12345',
+      relayKey: 'relay-key',
+      token: '',
+    }),
+    onTunnelReady: (mode) => { ready.push(mode); },
+    log: { info() {}, warn() {}, error() {} },
+  });
+  try {
+    const url = await service.startTunnel();
+    assert.equal(url, 'https://dsh-abc12345-relay.malipetek.dev');
+    assert.deepEqual(calls, [{ slug: 'dsh-abc12345', key: 'relay-key', port: 3081, hasSignal: true }]);
+    assert.deepEqual(ready, ['relay'], 'fixed relay URL does not rotate the public PIN');
+    const status = await service.status();
+    assert.equal(status.tunnelRunning, true);
+    assert.equal(status.tunnelUrl, 'https://dsh-abc12345-relay.malipetek.dev');
+    assert.equal(status.tunnelConfig.mode, 'relay');
+    assert.equal(status.tunnelConfig.relayKeySet, true);
+    assert.equal(status.tunnelConfig.relaySlug, 'dsh-abc12345');
+    assert.equal(JSON.stringify(status).includes('relay-key'), false, 'access key never appears in status');
+    service.stopTunnel();
+    assert.ok(killed >= 1, 'stopping the tunnel kills the relay connector');
+  } finally {
+    await service.dispose();
+  }
+});
+
 test('service: logs QR generation failures while keeping status available', async () => {
   const warnings = [];
   const internals = {
