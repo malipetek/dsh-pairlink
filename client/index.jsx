@@ -12,6 +12,7 @@ import { createElement as h, useEffect, useRef, useState } from 'react';
 import { POCKET_RPC_CHANNEL, POCKET_ENDPOINTS, MOBILE_RIGHTBAR_ATTRIBUTE, MOBILE_RIGHTBAR_EVENT, redactStatus, compareVersions } from './api.js';
 import { mobileApply } from './mobile/mobile-apply.tsx';
 import { NS as POCKET_NS, zh as POCKET_ZH, en as POCKET_EN, ja as POCKET_JA } from './pocket-locales.js';
+import { RemoteDshPage } from './remote-viewer.jsx';
 
 const name = 'dsh-pocket';
 const inject = ['slots', 'connection', 'layout', 'locale', 'sessionLogDownload'];
@@ -759,6 +760,25 @@ export function apply(ctx) {
         inject: () => ({ rpcCall, t: translate }),
       },
       PocketSettingsTab,
+    ),
+  );
+
+  // 反向查看器：侧栏入口 + 主页面（把另一台桌面的 dsh-pocket 页面嵌进本机 Webview）。
+  const REMOTE_PANEL_ID = 'pocket-remote';
+  const RemoteViewerIcon = () => h('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': true, style: { display: 'block' } },
+    h('rect', { x: 1.7, y: 2.6, width: 12.6, height: 8.9, rx: 1.5, fill: 'none', stroke: 'currentColor', strokeWidth: 1.3 }),
+    h('path', { d: 'M5.6 13.4h4.8M8 11.5v1.9M4.4 6.1l1.9 1.5-1.9 1.5M7.7 9.1h3.1', fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round' }),
+  );
+  ctx.slots.inject('sidebar.panellist', () =>
+    ctx.slots.register(
+      { name: 'sidebar.panellist', id: REMOTE_PANEL_ID, order: 15, label: translate('remoteTitle') },
+      RemoteViewerIcon,
+    ),
+  );
+  ctx.slots.inject('main', () =>
+    ctx.slots.register(
+      { name: 'main', key: REMOTE_PANEL_ID },
+      (props) => h(RemoteDshPage, { ...props, rpcCall, t: translate }),
     ),
   );
 }

@@ -18,6 +18,8 @@ export const POCKET_ENDPOINTS = Object.freeze({
   mobileRightbarSetEnabled: 'mobile.rightbar.setEnabled',
   pinSetCustom: 'pin.setCustom',
   pocketReset: 'pocket.reset',
+  remoteStatus: 'remote.status',
+  remoteSetConfig: 'remote.setConfig',
 });
 
 /** 语义化版本比较：a > b 返回正数，相等 0，a < b 负数（数字段 + 预发布后缀）。 */

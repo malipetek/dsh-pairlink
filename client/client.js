@@ -47,7 +47,7 @@ __export(index_exports, {
   redactStatus: () => redactStatus
 });
 module.exports = __toCommonJS(index_exports);
-var import_react2 = require("react");
+var import_react3 = require("react");
 
 // client/api.js
 var POCKET_RPC_CHANNEL = "/dsh-pocket";
@@ -67,7 +67,9 @@ var POCKET_ENDPOINTS = Object.freeze({
   lanSetEnabled: "lan.setEnabled",
   mobileRightbarSetEnabled: "mobile.rightbar.setEnabled",
   pinSetCustom: "pin.setCustom",
-  pocketReset: "pocket.reset"
+  pocketReset: "pocket.reset",
+  remoteStatus: "remote.status",
+  remoteSetConfig: "remote.setConfig"
 });
 function compareVersions(a, b) {
   const pa = String(a).replace(/^[vV]/, "").split(".");
@@ -2186,6 +2188,21 @@ var zh2 = {
   "slowHint": " \u2014 \u6709\u70B9\u4E45\uFF1F\u68C0\u67E5\u662F\u5426\u5F00\u7740\u4EE3\u7406/VPN\uFF08Clash TUN \u7B49\uFF09",
   "error": "\u274C \u5F00\u542F\u5931\u8D25\uFF1A{detail}\uFF08\u53EF\u91CD\u8BD5\uFF1B\u82E5\u662F\u4EE3\u7406/VPN \u95EE\u9898\u89C1 README \u6392\u969C\uFF09",
   "unknownError": "\u672A\u77E5\u9519\u8BEF",
+  "remoteTitle": "\u8FDC\u7AEF DSH",
+  "remoteSubtitle": "\u628A\u53E6\u4E00\u53F0\u7535\u8111\u4E0A\u7684 DSH Pocket \u9875\u9762\u53CD\u5411\u5D4C\u8FDB\u8FD9\u4E2A Webview\uFF0C\u76F4\u63A5\u64CD\u4F5C\u5BF9\u65B9\u684C\u9762\u3002",
+  "remoteUrlLabel": "\u8FDC\u7AEF\u5730\u5740",
+  "remoteUrlPlaceholder": "https://other-pc.example.com",
+  "remotePortLabel": "\u672C\u673A\u67E5\u770B\u7AEF\u53E3",
+  "remoteConnect": "\u8FDE\u63A5",
+  "remoteSaving": "\u6B63\u5728\u542F\u52A8\u53CD\u5411\u4EE3\u7406\u2026",
+  "remoteEdit": "\u4FEE\u6539\u5730\u5740",
+  "remoteReload": "\u5237\u65B0\u9875\u9762",
+  "remoteOpenWindow": "\u65B0\u7A97\u53E3\u6253\u5F00",
+  "remoteRunning": "\u53CD\u5411\u4EE3\u7406\u5DF2\u5C31\u7EEA",
+  "remoteStarting": "\u6B63\u5728\u542F\u52A8\u53CD\u5411\u4EE3\u7406\u2026",
+  "remoteError": "\u53CD\u5411\u4EE3\u7406\u542F\u52A8\u5931\u8D25",
+  "remoteHint": "\u5BF9\u65B9\u7684\u8BBF\u95EE PIN \u53EA\u5728\u5BF9\u65B9\u767B\u5F55\u9875\u8F93\u5165\uFF0C\u4E0D\u4F1A\u4FDD\u5B58\u5230\u8FD9\u91CC\u3002\u6B64\u4EE3\u7406\u4EC5\u76D1\u542C\u672C\u673A 127.0.0.1\uFF0C\u53EA\u8F6C\u53D1\u5230\u4E0A\u9762\u56FA\u5B9A\u7684\u5730\u5740\u3002",
+  "remoteCancel": "\u53D6\u6D88",
   "feedback": "\u6709\u95EE\u9898\uFF1F\u6B22\u8FCE\u5230 GitHub Issues \u53CD\u9988 \u{1F64F}"
 };
 var en2 = {
@@ -2289,6 +2306,21 @@ var en2 = {
   "slowHint": " \u2014 taking long? Check for a proxy/VPN (e.g., Clash TUN)",
   "error": "\u274C Failed to enable: {detail} (you can retry; for proxy/VPN issues see the README)",
   "unknownError": "unknown error",
+  "remoteTitle": "Remote DSH",
+  "remoteSubtitle": "Embed another computer\u2019s DSH Pocket page in this webview, reversed: drive that desktop from here.",
+  "remoteUrlLabel": "Remote address",
+  "remoteUrlPlaceholder": "https://other-pc.example.com",
+  "remotePortLabel": "Local viewer port",
+  "remoteConnect": "Connect",
+  "remoteSaving": "Starting reverse proxy\u2026",
+  "remoteEdit": "Edit address",
+  "remoteReload": "Reload page",
+  "remoteOpenWindow": "Open in new window",
+  "remoteRunning": "Reverse proxy ready",
+  "remoteStarting": "Starting reverse proxy\u2026",
+  "remoteError": "Reverse proxy failed to start",
+  "remoteHint": "The remote access PIN is entered only on the remote login page and is never stored here. This proxy listens on 127.0.0.1 only and forwards solely to the fixed address above.",
+  "remoteCancel": "Cancel",
   "feedback": "\u{1F64F} Questions? Open an issue on GitHub"
 };
 var ja2 = {
@@ -2392,8 +2424,304 @@ var ja2 = {
   "slowHint": " \u2014 \u5C11\u3057\u6642\u9593\u304C\u304B\u304B\u3063\u3066\u3044\u307E\u3059\u304B\uFF1F\u30D7\u30ED\u30AD\u30B7\uFF0FVPN\uFF08Clash TUN \u306A\u3069\uFF09\u304C\u6709\u52B9\u306B\u306A\u3063\u3066\u3044\u306A\u3044\u304B\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044",
   "error": "\u274C \u6709\u52B9\u5316\u306B\u5931\u6557\u3057\u307E\u3057\u305F\uFF1A{detail}\uFF08\u518D\u8A66\u884C\u3067\u304D\u307E\u3059\u3002\u30D7\u30ED\u30AD\u30B7\uFF0FVPN \u304C\u539F\u56E0\u306E\u5834\u5408\u306F README \u306E\u30C8\u30E9\u30D6\u30EB\u30B7\u30E5\u30FC\u30C6\u30A3\u30F3\u30B0\u3092\u53C2\u7167\uFF09",
   "unknownError": "\u4E0D\u660E\u306A\u30A8\u30E9\u30FC",
+  "remoteTitle": "\u30EA\u30E2\u30FC\u30C8 DSH",
+  "remoteSubtitle": "\u5225\u306E\u30B3\u30F3\u30D4\u30E5\u30FC\u30BF\u306E DSH Pocket \u30DA\u30FC\u30B8\u3092\u3053\u306E Webview \u306B\u9006\u65B9\u5411\u3067\u57CB\u3081\u8FBC\u307F\u3001\u305D\u306E\u30C7\u30B9\u30AF\u30C8\u30C3\u30D7\u3092\u3053\u3053\u304B\u3089\u64CD\u4F5C\u3057\u307E\u3059\u3002",
+  "remoteUrlLabel": "\u30EA\u30E2\u30FC\u30C8\u30A2\u30C9\u30EC\u30B9",
+  "remoteUrlPlaceholder": "https://other-pc.example.com",
+  "remotePortLabel": "\u30ED\u30FC\u30AB\u30EB\u30D3\u30E5\u30FC\u30A2\u30DD\u30FC\u30C8",
+  "remoteConnect": "\u63A5\u7D9A",
+  "remoteSaving": "\u30EA\u30D0\u30FC\u30B9\u30D7\u30ED\u30AD\u30B7\u3092\u8D77\u52D5\u4E2D\u2026",
+  "remoteEdit": "\u30A2\u30C9\u30EC\u30B9\u3092\u7DE8\u96C6",
+  "remoteReload": "\u30DA\u30FC\u30B8\u3092\u518D\u8AAD\u307F\u8FBC\u307F",
+  "remoteOpenWindow": "\u65B0\u3057\u3044\u30A6\u30A3\u30F3\u30C9\u30A6\u3067\u958B\u304F",
+  "remoteRunning": "\u30EA\u30D0\u30FC\u30B9\u30D7\u30ED\u30AD\u30B7\u6E96\u5099\u5B8C\u4E86",
+  "remoteStarting": "\u30EA\u30D0\u30FC\u30B9\u30D7\u30ED\u30AD\u30B7\u3092\u8D77\u52D5\u4E2D\u2026",
+  "remoteError": "\u30EA\u30D0\u30FC\u30B9\u30D7\u30ED\u30AD\u30B7\u306E\u8D77\u52D5\u306B\u5931\u6557\u3057\u307E\u3057\u305F",
+  "remoteHint": "\u76F8\u624B\u306E\u30A2\u30AF\u30BB\u30B9 PIN \u306F\u76F8\u624B\u306E\u30ED\u30B0\u30A4\u30F3\u30DA\u30FC\u30B8\u3067\u306E\u307F\u5165\u529B\u3055\u308C\u3001\u3053\u3053\u306B\u306F\u4FDD\u5B58\u3055\u308C\u307E\u305B\u3093\u3002\u3053\u306E\u30D7\u30ED\u30AD\u30B7\u306F 127.0.0.1 \u306E\u307F\u3067\u5F85\u3061\u53D7\u3051\u3001\u4E0A\u8A18\u306E\u56FA\u5B9A\u30A2\u30C9\u30EC\u30B9\u306B\u306E\u307F\u8EE2\u9001\u3057\u307E\u3059\u3002",
+  "remoteCancel": "\u30AD\u30E3\u30F3\u30BB\u30EB",
   "feedback": "\u304A\u56F0\u308A\u3067\u3059\u304B\uFF1FGitHub Issues \u3078\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u304A\u9858\u3044\u3057\u307E\u3059 \u{1F64F}"
 };
+
+// client/remote-viewer.jsx
+var import_react2 = require("react");
+var ui = {
+  root: {
+    height: "100%",
+    minHeight: 0,
+    display: "flex",
+    flexDirection: "column",
+    background: "var(--dsw-alias-bg-base,#fff)",
+    color: "var(--dsw-alias-label-primary,inherit)",
+    fontSize: 13,
+    boxSizing: "border-box"
+  },
+  scroll: { flex: 1, minHeight: 0, overflowY: "auto", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 20px" },
+  card: {
+    width: "100%",
+    maxWidth: 560,
+    background: "var(--dsw-alias-bg-layer-1,#fff)",
+    border: "1px solid var(--dsw-alias-border-l2,#e5e7eb)",
+    borderRadius: 14,
+    padding: "24px 26px",
+    boxShadow: "0 6px 24px rgba(15,23,42,.06)",
+    boxSizing: "border-box"
+  },
+  title: { margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-.01em" },
+  subtitle: { margin: "8px 0 18px", color: "var(--dsw-alias-label-secondary,#6b7280)", fontSize: 13, lineHeight: 1.6 },
+  label: { display: "block", fontSize: 12, fontWeight: 500, color: "var(--dsw-alias-label-secondary,#6b7280)", marginBottom: 5 },
+  input: {
+    width: "100%",
+    height: 36,
+    boxSizing: "border-box",
+    padding: "0 11px",
+    font: "inherit",
+    border: "1px solid var(--dsw-alias-border-l2,#d1d5db)",
+    borderRadius: 8,
+    background: "var(--dsw-alias-bg-layer-1,#fff)",
+    color: "var(--dsw-alias-label-primary,inherit)",
+    outline: "none"
+  },
+  btn: {
+    font: "inherit",
+    cursor: "pointer",
+    border: "1px solid var(--dsw-alias-border-l2,#d1d5db)",
+    background: "var(--dsw-alias-bg-layer-1,#fff)",
+    color: "var(--dsw-alias-label-primary,inherit)",
+    height: 28,
+    padding: "0 11px",
+    borderRadius: 999,
+    fontSize: 12,
+    whiteSpace: "nowrap",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  primary: {
+    font: "inherit",
+    cursor: "pointer",
+    border: "none",
+    height: 34,
+    padding: "0 18px",
+    borderRadius: 999,
+    background: "var(--dsw-alias-button-primary-fill,var(--dsw-alias-brand-primary,#4f6ef7))",
+    color: "var(--dsw-alias-label-primary-foreground,#fff)",
+    fontSize: 13,
+    fontWeight: 500
+  },
+  muted: { color: "var(--dsw-alias-label-tertiary,#8b93a1)", fontSize: 12, lineHeight: 1.55 },
+  error: { color: "var(--dsw-alias-state-error-primary,#dc2626)", fontSize: 12, lineHeight: 1.55, marginTop: 8, overflowWrap: "anywhere" },
+  toolbar: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    padding: "7px 10px",
+    minHeight: 44,
+    boxSizing: "border-box",
+    borderBottom: "1px solid var(--dsw-alias-border-l1,#e5e7eb)",
+    background: "var(--dsw-alias-bg-layer-1,#fff)",
+    flexShrink: 0
+  },
+  url: { flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: "ui-monospace,Menlo,monospace", fontSize: 11.5, color: "var(--dsw-alias-label-secondary,#6b7280)" },
+  pill: { display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, whiteSpace: "nowrap", color: "var(--dsw-alias-state-success-primary,#15803d)" },
+  pillErr: { color: "var(--dsw-alias-state-error-primary,#dc2626)" },
+  frame: { flex: 1, minHeight: 0, width: "100%", border: 0, display: "block", background: "#fff" },
+  center: { flex: 1, minHeight: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: 24, textAlign: "center", color: "var(--dsw-alias-label-secondary,#6b7280)" }
+};
+function messageOf(err) {
+  if (!err) return "";
+  if (typeof err === "string") return err;
+  return err.message ?? err.code ?? String(err);
+}
+function RemoteDshPage({ rpcCall, t }) {
+  const [remote, setRemote] = (0, import_react2.useState)(null);
+  const [url, setUrl] = (0, import_react2.useState)("");
+  const [port, setPort] = (0, import_react2.useState)("");
+  const [editing, setEditing] = (0, import_react2.useState)(false);
+  const [busy, setBusy] = (0, import_react2.useState)(false);
+  const [error, setError] = (0, import_react2.useState)("");
+  const [reloadKey, setReloadKey] = (0, import_react2.useState)(0);
+  const initialized = (0, import_react2.useRef)(false);
+  (0, import_react2.useEffect)(() => {
+    let alive = true;
+    const load = async () => {
+      try {
+        const res = await rpcCall(POCKET_ENDPOINTS.remoteStatus, {});
+        if (!alive) return;
+        if (!res?.ok) throw new Error(res?.error?.message ?? "RPC failed");
+        const next = res.value;
+        setRemote(next);
+        if (!initialized.current) {
+          initialized.current = true;
+          setUrl(next?.url ?? "");
+          setPort(String(next?.port ?? 3082));
+          setEditing(!next?.url);
+        }
+      } catch (err) {
+        if (alive && !initialized.current) setError(messageOf(err));
+      }
+    };
+    load();
+    const timer = setInterval(load, 4e3);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, []);
+  const save = async (event) => {
+    event?.preventDefault?.();
+    if (!url.trim()) {
+      setError("Enter the remote DSH address.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const res = await rpcCall(POCKET_ENDPOINTS.remoteSetConfig, { url: url.trim(), port: port.trim() });
+      if (!res?.ok) throw new Error(res?.error?.message ?? "RPC failed");
+      const next = res.value?.remote ?? null;
+      setRemote(next);
+      if (next?.url) {
+        setUrl(next.url);
+        setPort(String(next.port ?? 3082));
+        setEditing(false);
+        setReloadKey((k) => k + 1);
+      }
+    } catch (err) {
+      setError(messageOf(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const running = remote?.running === true && !!remote?.localUrl;
+  const showForm = editing || !remote?.url;
+  if (showForm) {
+    return (0, import_react2.createElement)(
+      "div",
+      { style: ui.root, "data-dsh-pocket-remote": "setup" },
+      (0, import_react2.createElement)(
+        "form",
+        { style: ui.scroll, onSubmit: save },
+        (0, import_react2.createElement)(
+          "div",
+          { style: ui.card },
+          (0, import_react2.createElement)("h1", { style: ui.title }, t("remoteTitle")),
+          (0, import_react2.createElement)("p", { style: ui.subtitle }, t("remoteSubtitle")),
+          (0, import_react2.createElement)("label", { style: ui.label, htmlFor: "dshp-remote-url" }, t("remoteUrlLabel")),
+          (0, import_react2.createElement)("input", {
+            id: "dshp-remote-url",
+            type: "url",
+            inputMode: "url",
+            spellCheck: false,
+            autoCapitalize: "none",
+            autoCorrect: "off",
+            style: ui.input,
+            placeholder: t("remoteUrlPlaceholder"),
+            value: url,
+            onChange: (e) => {
+              setUrl(e.target.value);
+              setError("");
+            }
+          }),
+          (0, import_react2.createElement)(
+            "div",
+            { style: { marginTop: 14, maxWidth: 170 } },
+            (0, import_react2.createElement)("label", { style: ui.label, htmlFor: "dshp-remote-port" }, t("remotePortLabel")),
+            (0, import_react2.createElement)("input", {
+              id: "dshp-remote-port",
+              type: "number",
+              inputMode: "numeric",
+              min: 1024,
+              max: 65535,
+              style: ui.input,
+              placeholder: "3082",
+              value: port,
+              onChange: (e) => {
+                setPort(e.target.value);
+                setError("");
+              }
+            })
+          ),
+          (0, import_react2.createElement)(
+            "div",
+            { style: { display: "flex", alignItems: "center", gap: 10, marginTop: 18, flexWrap: "wrap" } },
+            (0, import_react2.createElement)(
+              "button",
+              { type: "submit", style: { ...ui.primary, opacity: busy ? 0.6 : 1 }, disabled: busy },
+              busy ? t("remoteSaving") : t("remoteConnect")
+            ),
+            editing && remote?.url ? (0, import_react2.createElement)("button", {
+              type: "button",
+              style: ui.btn,
+              onClick: () => {
+                setEditing(false);
+                setUrl(remote.url ?? "");
+                setPort(String(remote.port ?? 3082));
+                setError("");
+              }
+            }, t("remoteCancel")) : null,
+            remote?.error && !error ? (0, import_react2.createElement)("span", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", fontSize: 12 } }, remote.error) : null
+          ),
+          error ? (0, import_react2.createElement)("div", { style: ui.error, role: "alert" }, error) : null,
+          (0, import_react2.createElement)("div", { style: { ...ui.muted, marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--dsw-alias-border-l1,#e5e7eb)" } }, t("remoteHint"))
+        )
+      )
+    );
+  }
+  return (0, import_react2.createElement)(
+    "div",
+    { style: ui.root, "data-dsh-pocket-remote": "viewer" },
+    (0, import_react2.createElement)(
+      "div",
+      { style: ui.toolbar },
+      (0, import_react2.createElement)("strong", { style: { fontSize: 13, whiteSpace: "nowrap" } }, t("remoteTitle")),
+      (0, import_react2.createElement)(
+        "span",
+        { style: { ...ui.pill, ...remote.error ? ui.pillErr : null } },
+        (0, import_react2.createElement)("span", { style: { width: 6, height: 6, borderRadius: "50%", background: "currentColor", display: "inline-block" } }),
+        running ? t("remoteRunning") : remote.error ? t("remoteError") : t("remoteStarting")
+      ),
+      (0, import_react2.createElement)("span", { style: ui.url, title: remote.url }, remote.url),
+      (0, import_react2.createElement)("button", { type: "button", style: ui.btn, onClick: () => setReloadKey((k) => k + 1) }, t("remoteReload")),
+      running ? (0, import_react2.createElement)("button", {
+        type: "button",
+        style: ui.btn,
+        onClick: () => {
+          try {
+            window.open(remote.localUrl, "_blank", "noopener,noreferrer");
+          } catch {
+          }
+        }
+      }, t("remoteOpenWindow")) : null,
+      (0, import_react2.createElement)("button", {
+        type: "button",
+        style: ui.btn,
+        onClick: () => {
+          setUrl(remote.url ?? "");
+          setPort(String(remote.port ?? 3082));
+          setError("");
+          setEditing(true);
+        }
+      }, t("remoteEdit"))
+    ),
+    running ? (0, import_react2.createElement)("iframe", {
+      key: `${remote.localUrl}-${reloadKey}`,
+      src: remote.localUrl,
+      title: "Remote DSH",
+      style: ui.frame,
+      sandbox: "allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation allow-pointer-lock",
+      allow: "clipboard-read; clipboard-write; fullscreen; autoplay; camera; microphone; display-capture"
+    }) : (0, import_react2.createElement)(
+      "div",
+      { style: ui.center, role: "status" },
+      (0, import_react2.createElement)(
+        "div",
+        null,
+        (0, import_react2.createElement)("div", { style: { fontWeight: 500, marginBottom: 6 } }, remote.error ? t("remoteError") : t("remoteStarting")),
+        remote.error ? (0, import_react2.createElement)("div", { style: { ...ui.error, marginTop: 0 } }, remote.error) : null
+      )
+    )
+  );
+}
 
 // client/index.jsx
 var name = "dsh-pocket";
@@ -2408,15 +2736,15 @@ function fmt(t, key, vars) {
   return s;
 }
 function PinMask(props) {
-  const [shown, setShown] = (0, import_react2.useState)(false);
+  const [shown, setShown] = (0, import_react3.useState)(false);
   const value = props && props.value != null ? String(props.value) : "";
   const t = props && typeof props.t === "function" ? props.t : () => "";
   const dots = "\u2022".repeat(10);
-  return (0, import_react2.createElement)(
+  return (0, import_react3.createElement)(
     "span",
     { style: { display: "inline-flex", alignItems: "center", gap: 8 } },
-    (0, import_react2.createElement)("span", { style: { fontFamily: "ui-monospace,Menlo,monospace", fontSize: 13, letterSpacing: 1 } }, shown ? value : dots),
-    (0, import_react2.createElement)("button", {
+    (0, import_react3.createElement)("span", { style: { fontFamily: "ui-monospace,Menlo,monospace", fontSize: 13, letterSpacing: 1 } }, shown ? value : dots),
+    (0, import_react3.createElement)("button", {
       type: "button",
       style: { font: "inherit", fontSize: 12, padding: "2px 10px", height: 26, borderRadius: 999, border: "1px solid var(--dsw-alias-border-l2,#d1d5db)", background: "transparent", color: "var(--dsw-alias-label-secondary,#6b7280)", cursor: "pointer" },
       onClick: () => setShown((v) => !v),
@@ -2442,15 +2770,15 @@ function applyMobileRightbarSetting(enabled) {
   window.dispatchEvent(new CustomEvent(MOBILE_RIGHTBAR_EVENT, { detail: { enabled: on } }));
 }
 function PocketSettingsTab({ rpcCall, t }) {
-  const [status, setStatus] = (0, import_react2.useState)(null);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
-  const [tunnelState, setTunnelState] = (0, import_react2.useState)(null);
-  const [restartNotice, setRestartNotice] = (0, import_react2.useState)(false);
-  const [updateInfo, setUpdateInfo] = (0, import_react2.useState)(null);
-  const [isDesktop, setIsDesktop] = (0, import_react2.useState)(false);
-  const [now, setNow] = (0, import_react2.useState)(Date.now());
-  (0, import_react2.useEffect)(() => {
+  const [status, setStatus] = (0, import_react3.useState)(null);
+  const [busy, setBusy] = (0, import_react3.useState)(false);
+  const [error, setError] = (0, import_react3.useState)(null);
+  const [tunnelState, setTunnelState] = (0, import_react3.useState)(null);
+  const [restartNotice, setRestartNotice] = (0, import_react3.useState)(false);
+  const [updateInfo, setUpdateInfo] = (0, import_react3.useState)(null);
+  const [isDesktop, setIsDesktop] = (0, import_react3.useState)(false);
+  const [now, setNow] = (0, import_react3.useState)(Date.now());
+  (0, import_react3.useEffect)(() => {
     const t2 = setInterval(() => setNow(Date.now()), 1e3);
     return () => clearInterval(t2);
   }, []);
@@ -2483,18 +2811,18 @@ function PocketSettingsTab({ rpcCall, t }) {
     } catch {
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     load();
     const t2 = setInterval(load, 3e3);
     return () => clearInterval(t2);
   }, []);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     try {
       sessionStorage.removeItem("dshp-auto-reloaded");
     } catch {
     }
   }, []);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (isDesktop) return;
     let alive = true;
     const check = async () => {
@@ -2550,8 +2878,8 @@ function PocketSettingsTab({ rpcCall, t }) {
       setUpdateInfo((u) => ({ ...u, updating: false, result: "fail", output: err.message }));
     }
   };
-  const [disclaimerOpen, setDisclaimerOpen] = (0, import_react2.useState)(false);
-  const [disclaimerChecked, setDisclaimerChecked] = (0, import_react2.useState)(false);
+  const [disclaimerOpen, setDisclaimerOpen] = (0, import_react3.useState)(false);
+  const [disclaimerChecked, setDisclaimerChecked] = (0, import_react3.useState)(false);
   const doStartTunnel = async () => {
     const cfg = status?.tunnelConfig;
     if (cfg?.mode === "named" && (!cfg.hostname || !cfg.tokenSet)) {
@@ -2584,7 +2912,7 @@ function PocketSettingsTab({ rpcCall, t }) {
     } catch {
     }
   };
-  const [tunnelCfg, setTunnelCfg] = (0, import_react2.useState)(null);
+  const [tunnelCfg, setTunnelCfg] = (0, import_react3.useState)(null);
   const switchToQuick = async () => {
     try {
       setStatus(await call(POCKET_ENDPOINTS.tunnelSetConfig, { mode: "quick" }));
@@ -2605,7 +2933,7 @@ function PocketSettingsTab({ rpcCall, t }) {
       setTunnelCfg((c) => ({ ...c, err: err.message }));
     }
   };
-  const [resetOpen, setResetOpen] = (0, import_react2.useState)(false);
+  const [resetOpen, setResetOpen] = (0, import_react3.useState)(false);
   const doFactoryReset = async () => {
     setResetOpen(false);
     setBusy(true);
@@ -2649,7 +2977,7 @@ function PocketSettingsTab({ rpcCall, t }) {
       setError(err.message);
     }
   };
-  const [lanToggleOpen, setLanToggleOpen] = (0, import_react2.useState)(null);
+  const [lanToggleOpen, setLanToggleOpen] = (0, import_react3.useState)(null);
   const requestLanToggle = (on) => setLanToggleOpen(on);
   const confirmLanToggle = async () => {
     const on = lanToggleOpen;
@@ -2669,7 +2997,7 @@ function PocketSettingsTab({ rpcCall, t }) {
       setError(err.message);
     }
   };
-  const [customPin, setCustomPin] = (0, import_react2.useState)(null);
+  const [customPin, setCustomPin] = (0, import_react3.useState)(null);
   const saveCustomPin = async (which) => {
     try {
       const r = await call(POCKET_ENDPOINTS.pinSetCustom, { which, value: customPin?.value ?? "" });
@@ -2685,11 +3013,11 @@ function PocketSettingsTab({ rpcCall, t }) {
       setCustomPin((c) => ({ ...c, err: err.message }));
     }
   };
-  const customPinRow = (which) => (0, import_react2.createElement)(
+  const customPinRow = (which) => (0, import_react3.createElement)(
     "div",
     { style: { marginTop: 6, fontSize: 12, color: "var(--dsw-alias-label-secondary,#6b7280)", lineHeight: 1.5 } },
     t("customizing"),
-    (0, import_react2.createElement)("input", {
+    (0, import_react3.createElement)("input", {
       style: { width: 130, margin: "0 6px", padding: "4px 8px", fontSize: 14, letterSpacing: 1, textAlign: "center", border: "1px solid var(--dsw-alias-border-l2,#d1d5db)", borderRadius: 6, outline: "none" },
       type: "password",
       minLength: 8,
@@ -2702,11 +3030,11 @@ function PocketSettingsTab({ rpcCall, t }) {
         if (e.key === "Escape") setCustomPin(null);
       }
     }),
-    (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 2 }, onClick: () => saveCustomPin(which) }, t("save")),
-    (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: () => setCustomPin(null) }, t("cancel")),
-    customPin?.err ? (0, import_react2.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", marginTop: 4 } }, errText(customPin.err)) : null
+    (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 2 }, onClick: () => saveCustomPin(which) }, t("save")),
+    (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: () => setCustomPin(null) }, t("cancel")),
+    customPin?.err ? (0, import_react3.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", marginTop: 4 } }, errText(customPin.err)) : null
   );
-  const customBtn = (which) => (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 8 }, onClick: () => setCustomPin({ which, value: "", err: null }) }, t("customize"));
+  const customBtn = (which) => (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 8 }, onClick: () => setCustomPin({ which, value: "", err: null }) }, t("customize"));
   const lanUrl = status?.lanUrl;
   const tunnelUrl = status?.tunnelUrl;
   const tunnelPhase = tunnelState?.phase ?? "idle";
@@ -2723,14 +3051,14 @@ function PocketSettingsTab({ rpcCall, t }) {
     if (i < 0) return s;
     return (t("ok") === zh2.ok ? s.slice(0, i) : s.slice(i + 3)).trim();
   };
-  const [toast, setToast] = (0, import_react2.useState)(null);
-  const toastTimer = (0, import_react2.useRef)(null);
+  const [toast, setToast] = (0, import_react3.useState)(null);
+  const toastTimer = (0, import_react3.useRef)(null);
   const showToast = (text) => {
     setToast(text);
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2600);
   };
-  (0, import_react2.useEffect)(() => () => clearTimeout(toastTimer.current), []);
+  (0, import_react3.useEffect)(() => () => clearTimeout(toastTimer.current), []);
   const modeBtnStyle = (active) => ({
     ...styles.btn,
     height: 28,
@@ -2740,53 +3068,53 @@ function PocketSettingsTab({ rpcCall, t }) {
     background: active ? "var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary,#4f6ef7))" : "var(--dsw-alias-bg-layer-1,#fff)",
     color: active ? "var(--dsw-alias-label-primary-foreground, #fff)" : "var(--dsw-alias-label-primary,inherit)"
   });
-  const Switch = (on, onClick) => (0, import_react2.createElement)("button", {
+  const Switch = (on, onClick) => (0, import_react3.createElement)("button", {
     role: "switch",
     "aria-checked": !!on,
     style: { boxSizing: "border-box", flexShrink: 0, width: 36, height: 20, padding: 2, border: 0, borderRadius: 999, cornerShape: "round", position: "relative", cursor: "pointer", font: "inherit", background: on ? "var(--dsw-alias-brand-primary, #e6e8eb)" : "var(--dsw-alias-border-l3, #3a3f46)", transition: "background 120ms ease" },
     onClick
-  }, (0, import_react2.createElement)("span", { style: { display: "block", width: 16, height: 16, borderRadius: "50%", cornerShape: "round", background: on ? "var(--dsw-alias-label-primary-foreground, #0f1115)" : "var(--dsw-alias-switch-thumb, #8b9198)", transition: "transform 120ms ease", transform: on ? "translateX(16px)" : "translateX(0)" } }));
-  const qrArea = (src, url, hint, missingText) => (0, import_react2.createElement)(
+  }, (0, import_react3.createElement)("span", { style: { display: "block", width: 16, height: 16, borderRadius: "50%", cornerShape: "round", background: on ? "var(--dsw-alias-label-primary-foreground, #0f1115)" : "var(--dsw-alias-switch-thumb, #8b9198)", transition: "transform 120ms ease", transform: on ? "translateX(16px)" : "translateX(0)" } }));
+  const qrArea = (src, url, hint, missingText) => (0, import_react3.createElement)(
     "div",
     { style: { background: "var(--dsw-alias-bg-layer-2,#f3f4f6)", borderRadius: 10, padding: "10px 12px", textAlign: "center", margin: "10px 0" } },
-    src ? (0, import_react2.createElement)("img", { src, alt: "QR", style: styles.qr }) : url ? (0, import_react2.createElement)("div", {
+    src ? (0, import_react3.createElement)("img", { src, alt: "QR", style: styles.qr }) : url ? (0, import_react3.createElement)("div", {
       role: "alert",
       "data-pocket-qr-error": "1",
       style: { ...styles.qr, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", padding: 14, fontSize: 12, lineHeight: 1.6, textAlign: "left", color: "var(--dsw-alias-label-primary,inherit)" }
-    }, missingText) : (0, import_react2.createElement)("div", { style: styles.qr, "data-pocket-qr-pending": "1" }),
-    (0, import_react2.createElement)("div", { style: styles.code }, url),
-    (0, import_react2.createElement)("div", { style: styles.muted }, hint)
+    }, missingText) : (0, import_react3.createElement)("div", { style: styles.qr, "data-pocket-qr-pending": "1" }),
+    (0, import_react3.createElement)("div", { style: styles.code }, url),
+    (0, import_react3.createElement)("div", { style: styles.muted }, hint)
   );
-  const row = (label, control, extra) => (0, import_react2.createElement)(
+  const row = (label, control, extra) => (0, import_react3.createElement)(
     "div",
     { style: { borderTop: "1px solid var(--dsw-alias-border-l2,#e5e7eb)", paddingTop: 9, marginTop: 9 } },
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-      (0, import_react2.createElement)("span", { style: { fontSize: 13 } }, label),
+      (0, import_react3.createElement)("span", { style: { fontSize: 13 } }, label),
       control
     ),
     extra ?? null
   );
-  const [advOpen, setAdvOpen] = (0, import_react2.useState)(false);
-  return (0, import_react2.createElement)(
+  const [advOpen, setAdvOpen] = (0, import_react3.useState)(false);
+  return (0, import_react3.createElement)(
     "div",
     { style: styles.card },
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         null,
-        (0, import_react2.createElement)("strong", null, t("title")),
-        (0, import_react2.createElement)("div", { style: styles.muted }, t("subtitle"))
+        (0, import_react3.createElement)("strong", null, t("title")),
+        (0, import_react3.createElement)("div", { style: styles.muted }, t("subtitle"))
       ),
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { fontSize: 12, color: "var(--dsw-alias-label-tertiary,#8b93a1)", textAlign: "right" } },
-        (0, import_react2.createElement)("div", { style: { whiteSpace: "nowrap" } }, t("developer")),
-        (0, import_react2.createElement)("div", { style: { whiteSpace: "nowrap" } }, t("starAsk")),
-        (0, import_react2.createElement)(
+        (0, import_react3.createElement)("div", { style: { whiteSpace: "nowrap" } }, t("developer")),
+        (0, import_react3.createElement)("div", { style: { whiteSpace: "nowrap" } }, t("starAsk")),
+        (0, import_react3.createElement)(
           "a",
           { href: "https://github.com/shaobeichen/dsh-pocket", target: "_blank", rel: "noreferrer", style: { color: "var(--dsw-alias-brand-primary,#4f6ef7)", fontSize: 12, lineHeight: 1.6, textDecoration: "underline" } },
           t("starCta")
@@ -2795,49 +3123,49 @@ function PocketSettingsTab({ rpcCall, t }) {
     ),
     // 桌面端不显示更新/重启横幅（更新由 DSH Desktop 管理），也不需要额外提示
     // 重启后提示（进程在后台运行，停止方法）——左侧蓝色色条（桌面端不会触发本插件的自重启）
-    !isDesktop && restartNotice ? (0, import_react2.createElement)(
+    !isDesktop && restartNotice ? (0, import_react3.createElement)(
       "div",
       { style: { ...styles.block, borderLeft: "4px solid var(--dsw-alias-brand-primary,#4f6ef7)", borderRadius: 8, background: "var(--dsw-alias-bg-layer-2,#f3f4f6)", padding: "10px 12px" } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-        (0, import_react2.createElement)("div", { style: { fontWeight: 600, fontSize: 13 } }, t("restarted")),
-        (0, import_react2.createElement)("button", { style: styles.btn, onClick: () => setRestartNotice(false) }, t("ok"))
+        (0, import_react3.createElement)("div", { style: { fontWeight: 600, fontSize: 13 } }, t("restarted")),
+        (0, import_react3.createElement)("button", { style: styles.btn, onClick: () => setRestartNotice(false) }, t("ok"))
       ),
-      (0, import_react2.createElement)("div", { style: styles.muted, marginTop: 4, wordBreak: "break-all" }, fmt(t, "bgHint", { cmd: status?.killHint ?? `lsof -ti :${status?.dshPort ?? 3080} | xargs kill -9` }))
+      (0, import_react3.createElement)("div", { style: styles.muted, marginTop: 4, wordBreak: "break-all" }, fmt(t, "bgHint", { cmd: status?.killHint ?? `lsof -ti :${status?.dshPort ?? 3080} | xargs kill -9` }))
     ) : null,
     // 更新提示——左侧黄色色条（提示有新版本）；单状态：有更新/更新中/已更新自动重启，不并存
     // 桌面端不渲染（更新由 DSH Desktop 管理）
-    !isDesktop && updateInfo ? (0, import_react2.createElement)(
+    !isDesktop && updateInfo ? (0, import_react3.createElement)(
       "div",
       { style: { ...styles.block, borderLeft: "4px solid var(--dsw-alias-state-warn-primary,#b45309)", borderRadius: 8, background: "var(--dsw-alias-bg-layer-2,#f3f4f6)", padding: "10px 12px" } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-        (0, import_react2.createElement)(
+        (0, import_react3.createElement)(
           "div",
           { style: { fontWeight: 600, fontSize: 13 } },
           updateInfo.updated ? fmt(t, "updatedRestart", { ver: updateInfo.current }) : updateInfo.result === "ok" ? updateInfo.autoRestart ? fmt(t, "updateAutoRestarting", { ver: updateInfo.latest }) : fmt(t, "updatedOk", { ver: updateInfo.latest }) : fmt(t, "updateAvailable", { ver: updateInfo.latest })
         ),
-        updateInfo.result !== "ok" ? (0, import_react2.createElement)("button", { style: styles.primary, onClick: runUpdate, disabled: updateInfo.updating }, updateInfo.updating ? t("updating") : fmt(t, "updateTo", { ver: updateInfo.latest })) : updateInfo.autoRestart ? (0, import_react2.createElement)("button", { style: styles.btn, disabled: true }, t("restartingNow")) : (0, import_react2.createElement)("button", { style: styles.primary, onClick: restartPocket, disabled: updateInfo.restarting }, updateInfo.restarting ? t("restarting") : t("restartNow"))
+        updateInfo.result !== "ok" ? (0, import_react3.createElement)("button", { style: styles.primary, onClick: runUpdate, disabled: updateInfo.updating }, updateInfo.updating ? t("updating") : fmt(t, "updateTo", { ver: updateInfo.latest })) : updateInfo.autoRestart ? (0, import_react3.createElement)("button", { style: styles.btn, disabled: true }, t("restartingNow")) : (0, import_react3.createElement)("button", { style: styles.primary, onClick: restartPocket, disabled: updateInfo.restarting }, updateInfo.restarting ? t("restarting") : t("restartNow"))
       ),
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: styles.muted, marginTop: 4 },
         updateInfo.updating ? fmt(t, "updatingDetail", { s: elapsed(updateInfo.startedAt) }) : updateInfo.restarting ? fmt(t, "restartingDetail", { s: elapsed(updateInfo.startedAt) }) : updateInfo.result === "ok" ? updateInfo.autoRestart ? t("updatedAutoDetail") : t("updatedRestartDetail") : updateInfo.result === "fail" ? fmt(t, "updateFailed", { err: errText(updateInfo.output) || t("unknownError") }) : fmt(t, "versionRange", { cur: updateInfo.current, latest: updateInfo.latest })
       )
     ) : null,
     // 局域网：标题行自带总开关 → 二维码+地址 → 设置行（访问密码 / 高级·手动选地址）
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: styles.block },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
-        (0, import_react2.createElement)("span", { style: { fontWeight: 600, fontSize: 13 } }, t("lanAccess")),
+        (0, import_react3.createElement)("span", { style: { fontWeight: 600, fontSize: 13 } }, t("lanAccess")),
         Switch(status?.lanEnabled !== false, () => requestLanToggle(status?.lanEnabled === false))
       ),
-      status?.lanEnabled === false ? (0, import_react2.createElement)("div", { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-state-warn-primary,#b45309)", lineHeight: 1.5 } }, t("lanDisabledHint")) : lanUrl ? (0, import_react2.createElement)(
+      status?.lanEnabled === false ? (0, import_react3.createElement)("div", { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-state-warn-primary,#b45309)", lineHeight: 1.5 } }, t("lanDisabledHint")) : lanUrl ? (0, import_react3.createElement)(
         "div",
         null,
         qrArea(status.lanQr, lanUrl, t("lanHint"), t("qrFailed")),
@@ -2845,110 +3173,110 @@ function PocketSettingsTab({ rpcCall, t }) {
         row(
           t("lanPin"),
           Switch(status?.lanAuthEnabled !== false, () => setLanAuth(status?.lanAuthEnabled === false)),
-          status?.lanAuthEnabled === false ? (0, import_react2.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("lanPinOff")) : customPin?.which === "lan" ? customPinRow("lan") : (0, import_react2.createElement)(
+          status?.lanAuthEnabled === false ? (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("lanPinOff")) : customPin?.which === "lan" ? customPinRow("lan") : (0, import_react3.createElement)(
             "div",
             { style: { marginTop: 6, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" } },
-            (0, import_react2.createElement)(PinMask, { value: status.lanToken, t }),
-            (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: refreshLanPin }, t("refresh")),
+            (0, import_react3.createElement)(PinMask, { value: status.lanToken, t }),
+            (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: refreshLanPin }, t("refresh")),
             customBtn("lan"),
-            status?.lanPinCustom ? (0, import_react2.createElement)("span", { style: { fontSize: 11, color: "var(--dsw-alias-state-warn-primary,#b45309)" } }, t("pinCustomHint")) : null
+            status?.lanPinCustom ? (0, import_react3.createElement)("span", { style: { fontSize: 11, color: "var(--dsw-alias-state-warn-primary,#b45309)" } }, t("pinCustomHint")) : null
           )
         ),
         // 高级：手动选地址（默认收起）
         row(
           t("advAddress"),
-          (0, import_react2.createElement)(
+          (0, import_react3.createElement)(
             "button",
             { style: { border: "none", background: "none", font: "inherit", cursor: "pointer", fontSize: 12, color: "var(--dsw-alias-label-tertiary,#8b93a1)", padding: 0 }, onClick: () => setAdvOpen((v) => !v) },
             (status?.lanIpOverride || t("lanAddressAuto")) + " \u203A"
           ),
-          advOpen ? (0, import_react2.createElement)(
+          advOpen ? (0, import_react3.createElement)(
             "div",
             { style: { marginTop: 8 } },
-            (0, import_react2.createElement)(
+            (0, import_react3.createElement)(
               "label",
               { style: { display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--dsw-alias-label-secondary,#6b7280)" } },
               t("lanAddress"),
-              (0, import_react2.createElement)(
+              (0, import_react3.createElement)(
                 "select",
                 {
                   value: status?.lanIpOverride || "",
                   onChange: (e) => setLanAddress(e.target.value),
                   style: { font: "inherit", height: 30, padding: "0 8px", borderRadius: 8, border: "1px solid var(--dsw-alias-border-l2,#d1d5db)", background: "var(--dsw-alias-bg-layer-1,#fff)", color: "var(--dsw-alias-label-primary,inherit)" }
                 },
-                (0, import_react2.createElement)("option", { value: "" }, t("lanAddressAuto")),
-                (status?.lanCandidates || []).map((ip) => (0, import_react2.createElement)("option", { key: ip, value: ip }, ip))
+                (0, import_react3.createElement)("option", { value: "" }, t("lanAddressAuto")),
+                (status?.lanCandidates || []).map((ip) => (0, import_react3.createElement)("option", { key: ip, value: ip }, ip))
               )
             )
           ) : null
         )
-      ) : (0, import_react2.createElement)("div", { style: styles.muted }, t("lanStarting"))
+      ) : (0, import_react3.createElement)("div", { style: styles.muted }, t("lanStarting"))
     ),
     // 公网：地址模式在状态加载后可编辑；二维码和访问密码只在隧道开启后显示。
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: styles.block },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
-        (0, import_react2.createElement)("span", { style: { fontWeight: 600, fontSize: 13 } }, t("wanAccess")),
-        tunnelUrl ? (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 28, padding: "0 12px", fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: stopTunnel }, t("stopTunnel")) : tunnelRestarting ? (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 28, padding: "0 12px", fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: stopTunnel }, t("stopReconnect")) : (0, import_react2.createElement)(
+        (0, import_react3.createElement)("span", { style: { fontWeight: 600, fontSize: 13 } }, t("wanAccess")),
+        tunnelUrl ? (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 28, padding: "0 12px", fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: stopTunnel }, t("stopTunnel")) : tunnelRestarting ? (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 28, padding: "0 12px", fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: stopTunnel }, t("stopReconnect")) : (0, import_react3.createElement)(
           "button",
           { style: { ...styles.primary, height: 28, padding: "0 14px", fontSize: 12 }, onClick: startTunnel, disabled: busy || tunnelStarting },
           busy || tunnelStarting ? t("opening") : t("enable")
         )
       ),
-      tunnelRestarting ? (0, import_react2.createElement)(
+      tunnelRestarting ? (0, import_react3.createElement)(
         "div",
         { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-state-warn-primary,#b45309)" } },
         errText(tunnelStateDetail) || t("reconnecting")
-      ) : tunnelStarting ? (0, import_react2.createElement)(
+      ) : tunnelStarting ? (0, import_react3.createElement)(
         "div",
         { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-label-secondary,#6b7280)" } },
         tunnelPhase === "downloading" ? fmt(t, "downloading", { s: elapsed(tunnelStateStarted) }) : fmt(t, "connecting", { s: elapsed(tunnelStateStarted), suffix: elapsed(tunnelStateStarted) > 30 ? t("slowHint") : "" })
-      ) : tunnelPhase === "error" ? (0, import_react2.createElement)(
+      ) : tunnelPhase === "error" ? (0, import_react3.createElement)(
         "div",
         { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" } },
         fmt(t, "error", { detail: errText(tunnelStateDetail) || t("unknownError") })
-      ) : !tunnelUrl && !isDesktop ? (0, import_react2.createElement)("div", { style: { ...styles.muted, marginTop: 8 } }, t("wanOffHint")) : null,
-      status ? (0, import_react2.createElement)(
+      ) : !tunnelUrl && !isDesktop ? (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 8 } }, t("wanOffHint")) : null,
+      status ? (0, import_react3.createElement)(
         "div",
         null,
         tunnelUrl ? qrArea(status.tunnelQr, tunnelUrl, namedMode ? t("namedRunningHint") : t("wanHint"), t("qrFailed")) : null,
         // 防钓鱼 / 别收藏（issue #82）：公网链接仅本次有效、勿收藏提示
-        tunnelUrl ? (0, import_react2.createElement)("div", { style: { marginTop: 8, fontSize: 12, lineHeight: 1.5, borderLeft: "4px solid var(--dsw-alias-state-warn-primary,#b45309)", background: "var(--dsw-alias-bg-layer-2,#f3f4f6)", borderRadius: 8, padding: "8px 10px" } }, t("wanEphemeralWarn")) : null,
+        tunnelUrl ? (0, import_react3.createElement)("div", { style: { marginTop: 8, fontSize: 12, lineHeight: 1.5, borderLeft: "4px solid var(--dsw-alias-state-warn-primary,#b45309)", background: "var(--dsw-alias-bg-layer-2,#f3f4f6)", borderRadius: 8, padding: "8px 10px" } }, t("wanEphemeralWarn")) : null,
         // 地址模式行（随机/固定；固定域名选中或编辑时高亮）
         row(
           t("modeLabel"),
-          (0, import_react2.createElement)(
+          (0, import_react3.createElement)(
             "span",
             { style: { display: "inline-flex", gap: 6 } },
-            (0, import_react2.createElement)("button", { style: modeBtnStyle(!namedActive), onClick: namedMode ? switchToQuick : tunnelCfg ? () => setTunnelCfg(null) : void 0 }, t("modeQuick")),
-            (0, import_react2.createElement)("button", { style: modeBtnStyle(namedActive), onClick: () => setTunnelCfg(tunnelCfg ? null : { hostname: tunnelModeView.hostname ?? "", token: "", err: null }) }, t("modeNamed"))
+            (0, import_react3.createElement)("button", { style: modeBtnStyle(!namedActive), onClick: namedMode ? switchToQuick : tunnelCfg ? () => setTunnelCfg(null) : void 0 }, t("modeQuick")),
+            (0, import_react3.createElement)("button", { style: modeBtnStyle(namedActive), onClick: () => setTunnelCfg(tunnelCfg ? null : { hostname: tunnelModeView.hostname ?? "", token: "", err: null }) }, t("modeNamed"))
           ),
-          (0, import_react2.createElement)(
+          (0, import_react3.createElement)(
             "div",
             { style: { marginTop: 6 } },
             // 刚保存固定域名但当前连接仍是随机域名：需关闭后重新开启才生效
-            namedMode && /trycloudflare\.com/i.test(tunnelUrl ?? "") ? (0, import_react2.createElement)("div", { style: { ...styles.warn } }, t("namedTakeEffect")) : null,
+            namedMode && /trycloudflare\.com/i.test(tunnelUrl ?? "") ? (0, import_react3.createElement)("div", { style: { ...styles.warn } }, t("namedTakeEffect")) : null,
             // 固定域名：已保存摘要 + 修改入口（非编辑态）
-            namedMode && !tunnelCfg ? (0, import_react2.createElement)(
+            namedMode && !tunnelCfg ? (0, import_react3.createElement)(
               "div",
               { style: { ...styles.muted } },
               fmt(t, "namedSummary", { host: tunnelModeView.hostname || "\u2014", token: tunnelModeView.tokenSet ? t("namedTokenSet") : t("namedTokenMissing") }),
-              (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 8 }, onClick: () => setTunnelCfg({ hostname: tunnelModeView.hostname ?? "", token: "", err: null }) }, t("namedEdit")),
-              (0, import_react2.createElement)("div", { style: { ...styles.muted, marginTop: 4 } }, t("namedHow")),
-              !tunnelModeView.tokenSet || !tunnelModeView.hostname ? (0, import_react2.createElement)("div", { style: { marginTop: 2, color: "var(--dsw-alias-state-error-primary,#dc2626)" } }, t("namedNeedCfg")) : null
+              (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12, marginLeft: 8 }, onClick: () => setTunnelCfg({ hostname: tunnelModeView.hostname ?? "", token: "", err: null }) }, t("namedEdit")),
+              (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 4 } }, t("namedHow")),
+              !tunnelModeView.tokenSet || !tunnelModeView.hostname ? (0, import_react3.createElement)("div", { style: { marginTop: 2, color: "var(--dsw-alias-state-error-primary,#dc2626)" } }, t("namedNeedCfg")) : null
             ) : null,
             // 固定域名：编辑表单（域名 + Tunnel Token，Token 留空保持不变）
-            tunnelCfg ? (0, import_react2.createElement)(
+            tunnelCfg ? (0, import_react3.createElement)(
               "div",
               { style: { marginTop: 6, fontSize: 12, color: "var(--dsw-alias-label-secondary,#6b7280)", lineHeight: 1.6 } },
-              (0, import_react2.createElement)(
+              (0, import_react3.createElement)(
                 "div",
                 null,
                 t("namedHostnameLabel"),
-                (0, import_react2.createElement)("input", {
+                (0, import_react3.createElement)("input", {
                   style: { margin: "4px 0 0 6px", padding: "4px 8px", fontSize: 13, border: "1px solid var(--dsw-alias-border-l2,#d1d5db)", borderRadius: 6, outline: "none", width: 200 },
                   placeholder: "pocket.example.com",
                   value: tunnelCfg.hostname ?? "",
@@ -2960,11 +3288,11 @@ function PocketSettingsTab({ rpcCall, t }) {
                   }
                 })
               ),
-              (0, import_react2.createElement)(
+              (0, import_react3.createElement)(
                 "div",
                 { style: { marginTop: 6 } },
                 t("namedTokenLabel"),
-                (0, import_react2.createElement)("input", {
+                (0, import_react3.createElement)("input", {
                   style: { margin: "4px 0 0 6px", padding: "4px 8px", fontSize: 13, border: "1px solid var(--dsw-alias-border-l2,#d1d5db)", borderRadius: 6, outline: "none", width: 240, fontFamily: "ui-monospace,Menlo,monospace" },
                   type: "password",
                   value: tunnelCfg.token ?? "",
@@ -2975,130 +3303,130 @@ function PocketSettingsTab({ rpcCall, t }) {
                   }
                 })
               ),
-              (0, import_react2.createElement)(
+              (0, import_react3.createElement)(
                 "div",
                 { style: { marginTop: 6, display: "flex", gap: 8 } },
-                (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: saveNamedTunnel }, t("save")),
-                (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: () => setTunnelCfg(null) }, t("cancel"))
+                (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: saveNamedTunnel }, t("save")),
+                (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 26, padding: "0 10px", fontSize: 12 }, onClick: () => setTunnelCfg(null) }, t("cancel"))
               ),
-              (0, import_react2.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("namedHow")),
-              (0, import_react2.createElement)("div", { style: { marginTop: 2, fontSize: 11, color: "var(--dsw-alias-state-warn-primary,#b45309)", lineHeight: 1.5 } }, t("namedSecurity")),
-              tunnelCfg.err ? (0, import_react2.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", marginTop: 4 } }, errText(tunnelCfg.err)) : null
+              (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("namedHow")),
+              (0, import_react3.createElement)("div", { style: { marginTop: 2, fontSize: 11, color: "var(--dsw-alias-state-warn-primary,#b45309)", lineHeight: 1.5 } }, t("namedSecurity")),
+              tunnelCfg.err ? (0, import_react3.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", marginTop: 4 } }, errText(tunnelCfg.err)) : null
             ) : null
           )
         ),
         // 访问密码行：值 + 自定义（自定义输入态整体替换）
         tunnelUrl && status.accessToken ? row(
           t("pinLabel"),
-          customPin?.which === "public" ? null : (0, import_react2.createElement)(
+          customPin?.which === "public" ? null : (0, import_react3.createElement)(
             "span",
             { style: { display: "inline-flex", alignItems: "center", gap: 8 } },
-            (0, import_react2.createElement)(PinMask, { value: status.accessToken, t }),
+            (0, import_react3.createElement)(PinMask, { value: status.accessToken, t }),
             customBtn("public")
           ),
-          (0, import_react2.createElement)(
+          (0, import_react3.createElement)(
             "div",
             { style: { marginTop: 6 } },
             customPin?.which === "public" ? customPinRow("public") : null,
-            status?.publicPinCustom ? (0, import_react2.createElement)("div", { style: { ...styles.warn } }, t("pinCustomHint")) : null,
-            namedMode ? (0, import_react2.createElement)("div", { style: { ...styles.warn } }, t("namedSecurity")) : null
+            status?.publicPinCustom ? (0, import_react3.createElement)("div", { style: { ...styles.warn } }, t("pinCustomHint")) : null,
+            namedMode ? (0, import_react3.createElement)("div", { style: { ...styles.warn } }, t("namedSecurity")) : null
           )
         ) : null
       ) : null
     ),
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: styles.block },
       row(
         t("mobileRightbar"),
         Switch(status?.mobileRightbarEnabled !== false, () => setMobileRightbar(status?.mobileRightbarEnabled === false)),
-        (0, import_react2.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("mobileRightbarHint"))
+        (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("mobileRightbarHint"))
       )
     ),
-    error ? (0, import_react2.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", fontSize: 12, marginTop: 8 } }, `\u274C ${errText(error)}`) : null,
+    error ? (0, import_react3.createElement)("div", { style: { color: "var(--dsw-alias-state-error-primary,#dc2626)", fontSize: 12, marginTop: 8 } }, `\u274C ${errText(error)}`) : null,
     // 恢复出厂设置：设置出问题时的临时兜底（最底部，避免误触）
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: styles.block },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-        (0, import_react2.createElement)("span", { style: { fontWeight: 600, fontSize: 13 } }, t("resetFactory")),
-        (0, import_react2.createElement)("button", { style: { ...styles.btn, height: 28, padding: "0 12px", fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: () => setResetOpen(true) }, t("resetGo"))
+        (0, import_react3.createElement)("span", { style: { fontWeight: 600, fontSize: 13 } }, t("resetFactory")),
+        (0, import_react3.createElement)("button", { style: { ...styles.btn, height: 28, padding: "0 12px", fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: () => setResetOpen(true) }, t("resetGo"))
       ),
-      (0, import_react2.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("resetIntro"))
+      (0, import_react3.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("resetIntro"))
     ),
     // 恢复出厂设置确认弹框
-    resetOpen ? (0, import_react2.createElement)(
+    resetOpen ? (0, import_react3.createElement)(
       "div",
       { style: { position: "fixed", inset: 0, zIndex: 1e4, background: "rgba(0,0,0,.5)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { background: "var(--dsw-alias-bg-layer-1,#fff)", borderRadius: 12, maxWidth: 440, width: "100%", padding: "20px 22px", boxShadow: "0 8px 32px rgba(0,0,0,.18)" } },
-        (0, import_react2.createElement)("div", { style: { fontWeight: 600, fontSize: 15, color: "var(--dsw-alias-state-warn-primary,#b45309)", marginBottom: 10 } }, t("resetTitle")),
-        (0, import_react2.createElement)("div", { style: { fontSize: 13, lineHeight: 1.7, color: "var(--dsw-alias-label-primary,inherit)", whiteSpace: "pre-line" } }, t("resetBody")),
-        (0, import_react2.createElement)(
+        (0, import_react3.createElement)("div", { style: { fontWeight: 600, fontSize: 15, color: "var(--dsw-alias-state-warn-primary,#b45309)", marginBottom: 10 } }, t("resetTitle")),
+        (0, import_react3.createElement)("div", { style: { fontSize: 13, lineHeight: 1.7, color: "var(--dsw-alias-label-primary,inherit)", whiteSpace: "pre-line" } }, t("resetBody")),
+        (0, import_react3.createElement)(
           "div",
           { style: { display: "flex", gap: 8, marginTop: 16 } },
-          (0, import_react2.createElement)("button", { style: { ...styles.btn, flex: 1 }, onClick: () => setResetOpen(false) }, t("cancel")),
-          (0, import_react2.createElement)("button", { style: { ...styles.primary, flex: 1, background: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: doFactoryReset }, t("resetConfirm"))
+          (0, import_react3.createElement)("button", { style: { ...styles.btn, flex: 1 }, onClick: () => setResetOpen(false) }, t("cancel")),
+          (0, import_react3.createElement)("button", { style: { ...styles.primary, flex: 1, background: "var(--dsw-alias-state-error-primary,#dc2626)" }, onClick: doFactoryReset }, t("resetConfirm"))
         )
       )
     ) : null,
     // Toast：重置等操作的即时反馈（固定屏幕正中央，2.6s 自动消失）
-    toast ? (0, import_react2.createElement)("div", {
+    toast ? (0, import_react3.createElement)("div", {
       style: { position: "fixed", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 10001, width: "auto", maxWidth: 280, background: "rgba(17,24,39,.92)", color: "#fff", border: "none", borderRadius: 10, padding: "10px 16px", fontSize: 13, lineHeight: 1.5, textAlign: "center", boxShadow: "0 8px 24px rgba(0,0,0,.22)" }
     }, toast) : null,
     // 局域网访问开关确认弹框（关闭/打开时弹窗提醒）
-    lanToggleOpen !== null ? (0, import_react2.createElement)(
+    lanToggleOpen !== null ? (0, import_react3.createElement)(
       "div",
       { style: { position: "fixed", inset: 0, zIndex: 1e4, background: "rgba(0,0,0,.5)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { background: "var(--dsw-alias-bg-layer-1,#fff)", borderRadius: 12, maxWidth: 420, width: "100%", padding: "20px 22px", boxShadow: "0 8px 32px rgba(0,0,0,.18)" } },
-        (0, import_react2.createElement)("div", { style: { fontWeight: 600, fontSize: 15, color: lanToggleOpen ? "var(--dsw-alias-brand-primary,#4f6ef7)" : "var(--dsw-alias-state-warn-primary,#b45309)", marginBottom: 10 } }, t(lanToggleOpen ? "lanToggleTitleOn" : "lanToggleTitleOff")),
-        (0, import_react2.createElement)("div", { style: { fontSize: 13, lineHeight: 1.7, color: "var(--dsw-alias-label-primary,inherit)" } }, t(lanToggleOpen ? "lanToggleBodyOn" : "lanToggleBodyOff")),
-        (0, import_react2.createElement)(
+        (0, import_react3.createElement)("div", { style: { fontWeight: 600, fontSize: 15, color: lanToggleOpen ? "var(--dsw-alias-brand-primary,#4f6ef7)" : "var(--dsw-alias-state-warn-primary,#b45309)", marginBottom: 10 } }, t(lanToggleOpen ? "lanToggleTitleOn" : "lanToggleTitleOff")),
+        (0, import_react3.createElement)("div", { style: { fontSize: 13, lineHeight: 1.7, color: "var(--dsw-alias-label-primary,inherit)" } }, t(lanToggleOpen ? "lanToggleBodyOn" : "lanToggleBodyOff")),
+        (0, import_react3.createElement)(
           "div",
           { style: { display: "flex", gap: 8, marginTop: 16 } },
-          (0, import_react2.createElement)("button", { style: { ...styles.btn, flex: 1 }, onClick: () => setLanToggleOpen(null) }, t("cancel")),
-          (0, import_react2.createElement)("button", { style: { ...styles.primary, flex: 1 }, onClick: confirmLanToggle }, t("confirm"))
+          (0, import_react3.createElement)("button", { style: { ...styles.btn, flex: 1 }, onClick: () => setLanToggleOpen(null) }, t("cancel")),
+          (0, import_react3.createElement)("button", { style: { ...styles.primary, flex: 1 }, onClick: confirmLanToggle }, t("confirm"))
         )
       )
     ) : null,
     // 安全免责声明弹框（issue #31）：每次开启公网访问前确认
-    disclaimerOpen ? (0, import_react2.createElement)(
+    disclaimerOpen ? (0, import_react3.createElement)(
       "div",
       { style: { position: "fixed", inset: 0, zIndex: 1e4, background: "rgba(0,0,0,.5)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "div",
         { style: { background: "var(--dsw-alias-bg-layer-1,#fff)", borderRadius: 12, maxWidth: 420, width: "100%", padding: "20px 22px", boxShadow: "0 8px 32px rgba(0,0,0,.18)" } },
-        (0, import_react2.createElement)("div", { style: { fontWeight: 600, fontSize: 15, color: "var(--dsw-alias-state-warn-primary,#b45309)", marginBottom: 10 } }, t("disclaimerTitle")),
-        (0, import_react2.createElement)("div", { style: { fontSize: 13, lineHeight: 1.7, color: "var(--dsw-alias-label-primary,inherit)" } }, t("disclaimerBody")),
-        (0, import_react2.createElement)(
+        (0, import_react3.createElement)("div", { style: { fontWeight: 600, fontSize: 15, color: "var(--dsw-alias-state-warn-primary,#b45309)", marginBottom: 10 } }, t("disclaimerTitle")),
+        (0, import_react3.createElement)("div", { style: { fontSize: 13, lineHeight: 1.7, color: "var(--dsw-alias-label-primary,inherit)" } }, t("disclaimerBody")),
+        (0, import_react3.createElement)(
           "label",
           { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 14, fontSize: 13, cursor: "pointer" } },
-          (0, import_react2.createElement)("input", { type: "checkbox", checked: disclaimerChecked, onChange: (e) => setDisclaimerChecked(e.target.checked), style: { width: 16, height: 16 } }),
+          (0, import_react3.createElement)("input", { type: "checkbox", checked: disclaimerChecked, onChange: (e) => setDisclaimerChecked(e.target.checked), style: { width: 16, height: 16 } }),
           t("disclaimerAgree")
         ),
-        (0, import_react2.createElement)(
+        (0, import_react3.createElement)(
           "div",
           { style: { display: "flex", gap: 8, marginTop: 16 } },
-          (0, import_react2.createElement)("button", { style: { ...styles.btn, flex: 1 }, onClick: () => setDisclaimerOpen(false) }, t("cancel")),
-          (0, import_react2.createElement)("button", {
+          (0, import_react3.createElement)("button", { style: { ...styles.btn, flex: 1 }, onClick: () => setDisclaimerOpen(false) }, t("cancel")),
+          (0, import_react3.createElement)("button", {
             style: { ...styles.primary, flex: 1, opacity: disclaimerChecked ? 1 : 0.5 },
             disabled: !disclaimerChecked,
             onClick: confirmDisclaimer
           }, t("disclaimerAgree"))
         ),
-        !disclaimerChecked ? (0, import_react2.createElement)("div", { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" } }, t("disclaimerHint")) : null
+        !disclaimerChecked ? (0, import_react3.createElement)("div", { style: { marginTop: 8, fontSize: 12, color: "var(--dsw-alias-state-error-primary,#dc2626)" } }, t("disclaimerHint")) : null
       )
     ) : null,
     // 页面最底部：反馈入口
-    (0, import_react2.createElement)(
+    (0, import_react3.createElement)(
       "div",
       { style: { ...styles.block, textAlign: "center" } },
-      (0, import_react2.createElement)(
+      (0, import_react3.createElement)(
         "a",
         { href: "https://github.com/shaobeichen/dsh-pocket/issues", target: "_blank", rel: "noreferrer", style: { fontSize: 12, color: "var(--dsw-alias-label-secondary,#6b7280)", textDecoration: "none" } },
         t("feedback")
@@ -3148,6 +3476,27 @@ function apply(ctx) {
         inject: () => ({ rpcCall, t: translate })
       },
       PocketSettingsTab
+    )
+  );
+  const REMOTE_PANEL_ID = "pocket-remote";
+  const RemoteViewerIcon = () => (0, import_react3.createElement)(
+    "svg",
+    { viewBox: "0 0 16 16", width: 16, height: 16, "aria-hidden": true, style: { display: "block" } },
+    (0, import_react3.createElement)("rect", { x: 1.7, y: 2.6, width: 12.6, height: 8.9, rx: 1.5, fill: "none", stroke: "currentColor", strokeWidth: 1.3 }),
+    (0, import_react3.createElement)("path", { d: "M5.6 13.4h4.8M8 11.5v1.9M4.4 6.1l1.9 1.5-1.9 1.5M7.7 9.1h3.1", fill: "none", stroke: "currentColor", strokeWidth: 1.3, strokeLinecap: "round", strokeLinejoin: "round" })
+  );
+  ctx.slots.inject(
+    "sidebar.panellist",
+    () => ctx.slots.register(
+      { name: "sidebar.panellist", id: REMOTE_PANEL_ID, order: 15, label: translate("remoteTitle") },
+      RemoteViewerIcon
+    )
+  );
+  ctx.slots.inject(
+    "main",
+    () => ctx.slots.register(
+      { name: "main", key: REMOTE_PANEL_ID },
+      (props) => (0, import_react3.createElement)(RemoteDshPage, { ...props, rpcCall, t: translate })
     )
   );
 }
