@@ -1,4 +1,4 @@
-// Remote DSH viewer page: configure another desktop's dsh-pocket address and
+// DSH Pairlink viewer page: configure another desktop's dsh-pocket address and
 // display it through the loopback reverse proxy (lib/remote.mjs) inside a webview.
 
 import { createElement as h, useEffect, useRef, useState } from 'react';
@@ -170,7 +170,7 @@ export function RemoteDshPage({ rpcCall, t }) {
       ? h('iframe', {
         key: `${remote.localUrl}-${reloadKey}`,
         src: remote.localUrl,
-        title: 'Remote DSH',
+        title: 'DSH Pairlink',
         style: ui.frame,
         sandbox: 'allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation allow-pointer-lock',
         allow: 'clipboard-read; clipboard-write; fullscreen; autoplay; camera; microphone; display-capture',

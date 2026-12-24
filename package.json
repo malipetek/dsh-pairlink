@@ -1,10 +1,11 @@
 {
-  "name": "dsh-pocket",
-  "description": "把 DeepSeek Harness 装进你的口袋：一个包、一个设置页，手机扫码即同步访问电脑上的 DSH（局域网 + 公网，实时同屏）。",
+  "name": "dsh-pairlink",
+  "description": "DSH Pairlink — fork of DSH Pocket. Serve this DSH to a phone, or reverse it: embed another desktop's DSH Pocket page inside this DSH's sidebar webview.",
   "type": "module",
   "main": "lib/index.js",
   "bin": {
-    "dsh-pocket": "bin/dsh-pocket.mjs"
+    "dsh-pocket": "bin/dsh-pocket.mjs",
+    "dsh-pairlink": "bin/dsh-pocket.mjs"
   },
   "exports": {
     ".": {
@@ -70,12 +71,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shaobeichen/dsh-pocket.git"
+    "url": "git+https://github.com/malipetek/dsh-pairlink.git"
   },
   "bugs": {
-    "url": "https://github.com/shaobeichen/dsh-pocket/issues"
+    "url": "https://github.com/malipetek/dsh-pairlink/issues"
   },
-  "homepage": "https://github.com/shaobeichen/dsh-pocket",
+  "homepage": "https://github.com/malipetek/dsh-pairlink",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

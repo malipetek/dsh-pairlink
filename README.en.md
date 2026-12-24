@@ -2,7 +2,9 @@
   <img src="docs/banner.jpg" alt="DSH Pocket" width="100%">
 </p>
 
-<h1 align="center">DSH Pocket</h1>
+<h1 align="center">DSH Pairlink</h1>
+
+> Forked from [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket). DSH Pairlink keeps DSH Pocket's phone access and adds the reverse **Remote DSH** webview described below.
 
 <p align="center"><a href="README.en.md">English</a> | <a href="README.md">中文</a> | <a href="README.ja.md">日本語</a></p>
 

@@ -1,4 +1,4 @@
-// dsh-pocket 网页客户端：
+// dsh-pairlink 网页客户端（基于 dsh-pocket）：
 //   1. 设置页签「手机访问」（局域网/公网二维码 + 更新/重启提示）
 //   2. 移动端适配（移植自 MIT 项目 dsh-web-mobile，见 client/mobile/LICENSE.dsh-web-mobile）
 //
@@ -14,7 +14,7 @@ import { mobileApply } from './mobile/mobile-apply.tsx';
 import { NS as POCKET_NS, zh as POCKET_ZH, en as POCKET_EN, ja as POCKET_JA } from './pocket-locales.js';
 import { RemoteDshPage } from './remote-viewer.jsx';
 
-const name = 'dsh-pocket';
+const name = 'dsh-pairlink';
 const inject = ['slots', 'connection', 'layout', 'locale', 'sessionLogDownload'];
 
 // 词典在 pocket-locales.js；这里只做「取 key → 替换 {占位符} → 字符串」。

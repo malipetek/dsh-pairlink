@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: "dsh-pocket",
+  id: "dsh-pairlink",
   factory: (require) => {
     var module = { exports: {} };
     var exports = module.exports;
@@ -2188,7 +2188,7 @@ var zh2 = {
   "slowHint": " \u2014 \u6709\u70B9\u4E45\uFF1F\u68C0\u67E5\u662F\u5426\u5F00\u7740\u4EE3\u7406/VPN\uFF08Clash TUN \u7B49\uFF09",
   "error": "\u274C \u5F00\u542F\u5931\u8D25\uFF1A{detail}\uFF08\u53EF\u91CD\u8BD5\uFF1B\u82E5\u662F\u4EE3\u7406/VPN \u95EE\u9898\u89C1 README \u6392\u969C\uFF09",
   "unknownError": "\u672A\u77E5\u9519\u8BEF",
-  "remoteTitle": "\u8FDC\u7AEF DSH",
+  "remoteTitle": "DSH Pairlink",
   "remoteSubtitle": "\u628A\u53E6\u4E00\u53F0\u7535\u8111\u4E0A\u7684 DSH Pocket \u9875\u9762\u53CD\u5411\u5D4C\u8FDB\u8FD9\u4E2A Webview\uFF0C\u76F4\u63A5\u64CD\u4F5C\u5BF9\u65B9\u684C\u9762\u3002",
   "remoteUrlLabel": "\u8FDC\u7AEF\u5730\u5740",
   "remoteUrlPlaceholder": "https://other-pc.example.com",
@@ -2306,7 +2306,7 @@ var en2 = {
   "slowHint": " \u2014 taking long? Check for a proxy/VPN (e.g., Clash TUN)",
   "error": "\u274C Failed to enable: {detail} (you can retry; for proxy/VPN issues see the README)",
   "unknownError": "unknown error",
-  "remoteTitle": "Remote DSH",
+  "remoteTitle": "DSH Pairlink",
   "remoteSubtitle": "Embed another computer\u2019s DSH Pocket page in this webview, reversed: drive that desktop from here.",
   "remoteUrlLabel": "Remote address",
   "remoteUrlPlaceholder": "https://other-pc.example.com",
@@ -2424,7 +2424,7 @@ var ja2 = {
   "slowHint": " \u2014 \u5C11\u3057\u6642\u9593\u304C\u304B\u304B\u3063\u3066\u3044\u307E\u3059\u304B\uFF1F\u30D7\u30ED\u30AD\u30B7\uFF0FVPN\uFF08Clash TUN \u306A\u3069\uFF09\u304C\u6709\u52B9\u306B\u306A\u3063\u3066\u3044\u306A\u3044\u304B\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044",
   "error": "\u274C \u6709\u52B9\u5316\u306B\u5931\u6557\u3057\u307E\u3057\u305F\uFF1A{detail}\uFF08\u518D\u8A66\u884C\u3067\u304D\u307E\u3059\u3002\u30D7\u30ED\u30AD\u30B7\uFF0FVPN \u304C\u539F\u56E0\u306E\u5834\u5408\u306F README \u306E\u30C8\u30E9\u30D6\u30EB\u30B7\u30E5\u30FC\u30C6\u30A3\u30F3\u30B0\u3092\u53C2\u7167\uFF09",
   "unknownError": "\u4E0D\u660E\u306A\u30A8\u30E9\u30FC",
-  "remoteTitle": "\u30EA\u30E2\u30FC\u30C8 DSH",
+  "remoteTitle": "DSH Pairlink",
   "remoteSubtitle": "\u5225\u306E\u30B3\u30F3\u30D4\u30E5\u30FC\u30BF\u306E DSH Pocket \u30DA\u30FC\u30B8\u3092\u3053\u306E Webview \u306B\u9006\u65B9\u5411\u3067\u57CB\u3081\u8FBC\u307F\u3001\u305D\u306E\u30C7\u30B9\u30AF\u30C8\u30C3\u30D7\u3092\u3053\u3053\u304B\u3089\u64CD\u4F5C\u3057\u307E\u3059\u3002",
   "remoteUrlLabel": "\u30EA\u30E2\u30FC\u30C8\u30A2\u30C9\u30EC\u30B9",
   "remoteUrlPlaceholder": "https://other-pc.example.com",
@@ -2706,7 +2706,7 @@ function RemoteDshPage({ rpcCall, t }) {
     running ? (0, import_react2.createElement)("iframe", {
       key: `${remote.localUrl}-${reloadKey}`,
       src: remote.localUrl,
-      title: "Remote DSH",
+      title: "DSH Pairlink",
       style: ui.frame,
       sandbox: "allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation allow-pointer-lock",
       allow: "clipboard-read; clipboard-write; fullscreen; autoplay; camera; microphone; display-capture"
@@ -2724,7 +2724,7 @@ function RemoteDshPage({ rpcCall, t }) {
 }
 
 // client/index.jsx
-var name = "dsh-pocket";
+var name = "dsh-pairlink";
 var inject = ["slots", "connection", "layout", "locale", "sessionLogDownload"];
 function fmt(t, key, vars) {
   let s = t(key);
